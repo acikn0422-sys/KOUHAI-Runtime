@@ -1,0 +1,837 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "kouhai.compiled-context.v1"
+    },
+    "policy_version": {
+      "const": "kouhai.context-policy.v1"
+    },
+    "adapter_contract": {
+      "const": "kouhai.runtime-adapter.v1"
+    },
+    "evidence_schema": {
+      "const": "kouhai.evidence.bundle.v1"
+    },
+    "evidence_policy": {
+      "const": "r1-f1"
+    },
+    "request_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bundle_request_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bundle_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "snapshot_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_map_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "content_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "model_profile": {
+      "$ref": "#/$defs/profile"
+    },
+    "status": {
+      "$ref": "#/$defs/status"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/message"
+      }
+    },
+    "source_map": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/map"
+      }
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    },
+    "memory_sufficiency": {
+      "$ref": "#/$defs/sufficiency"
+    },
+    "token_budget": {
+      "$ref": "#/$defs/budget"
+    },
+    "required_budget_on_failure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/budget"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "omissions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/omission"
+      }
+    },
+    "omitted_recent_turn_indices": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "trust_boundary": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trust"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_version",
+    "adapter_contract",
+    "evidence_schema",
+    "evidence_policy",
+    "request_digest",
+    "bundle_request_id",
+    "bundle_digest",
+    "snapshot_digest",
+    "source_map_digest",
+    "content_digest",
+    "model_profile",
+    "status",
+    "messages",
+    "source_map",
+    "coverage",
+    "memory_sufficiency",
+    "token_budget",
+    "required_budget_on_failure",
+    "omissions",
+    "omitted_recent_turn_indices",
+    "diagnostics",
+    "trust_boundary"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kouhai:compiled-context:v1",
+  "$defs": {
+    "status": {
+      "enum": [
+        "complete",
+        "partial",
+        "insufficient_budget",
+        "unsupported_tokenizer",
+        "invalid_model_profile"
+      ]
+    },
+    "trust": {
+      "enum": [
+        "trusted_control_plane",
+        "current_conversation",
+        "retrieved_historical_evidence",
+        "derived_metadata",
+        "model_generated_output"
+      ]
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant"
+          ]
+        },
+        "trust": {
+          "enum": [
+            "trusted_control_plane",
+            "current_conversation",
+            "retrieved_historical_evidence"
+          ]
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "trust",
+        "content"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "trust": {
+                "const": "trusted_control_plane"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "role": {
+                "enum": [
+                  "system",
+                  "developer"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "trust": {
+                "const": "current_conversation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "role": {
+                "enum": [
+                  "user",
+                  "assistant"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "trust": {
+                "const": "retrieved_historical_evidence"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "role": {
+                "enum": [
+                  "user"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "max_context_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokenizer": {
+          "type": "string"
+        },
+        "tokenizer_version": {
+          "type": "string"
+        },
+        "serialization": {
+          "type": "string"
+        },
+        "safety_margin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "system": {
+              "type": "boolean"
+            },
+            "developer": {
+              "type": "boolean"
+            },
+            "tools": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "system",
+            "developer",
+            "tools"
+          ],
+          "additionalProperties": false
+        },
+        "overhead": {
+          "type": "object",
+          "properties": {
+            "request_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "per_message_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "tool_metadata_reservation": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "exact_known_serialization": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "request_tokens",
+            "per_message_tokens",
+            "tool_metadata_reservation",
+            "exact_known_serialization"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "synthetic",
+        "max_context_tokens",
+        "max_output_tokens",
+        "tokenizer",
+        "tokenizer_version",
+        "serialization",
+        "safety_margin",
+        "capabilities",
+        "overhead"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "accuracy": {
+          "enum": [
+            "EXACT_FOR_KNOWN_SERIALIZATION",
+            "CONSERVATIVE_ESTIMATE",
+            "UNSUPPORTED"
+          ]
+        },
+        "tokenizer": {
+          "type": "string"
+        },
+        "tokenizer_version": {
+          "type": "string"
+        },
+        "serialization": {
+          "type": "string"
+        },
+        "categories": {
+          "type": "object",
+          "properties": {
+            "trusted_instructions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "current_user": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "recent_conversation": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retrieved_evidence": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source_metadata": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "message_serialization": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "trusted_instructions",
+            "current_user",
+            "recent_conversation",
+            "retrieved_evidence",
+            "source_metadata",
+            "message_serialization"
+          ],
+          "additionalProperties": false
+        },
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserved_output": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_overhead": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "safety_margin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_reserved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "context_window": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "safe": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "accuracy",
+        "tokenizer",
+        "tokenizer_version",
+        "serialization",
+        "categories",
+        "input_tokens",
+        "input_limit",
+        "reserved_output",
+        "required_overhead",
+        "safety_margin",
+        "total_reserved",
+        "context_window",
+        "safe",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "selected_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "included_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "included_canonical_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "omitted_canonical_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "critical_span_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "critical_spans_retained": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "included_relations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "omitted_relations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "included_anchors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_anchors": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "selected_records",
+        "included_records",
+        "included_canonical_ids",
+        "omitted_canonical_ids",
+        "critical_span_ids",
+        "critical_spans_retained",
+        "included_relations",
+        "omitted_relations",
+        "included_anchors",
+        "total_anchors"
+      ],
+      "additionalProperties": false
+    },
+    "requiredRelation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "explicit_confirmation",
+            "delegated_decision",
+            "positive_acknowledgment",
+            "explicit_rejection",
+            "explicit_correction"
+          ]
+        },
+        "source_canonical_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_canonical_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "source_canonical_id",
+        "target_canonical_id"
+      ],
+      "additionalProperties": false
+    },
+    "sufficiency": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "SUFFICIENT",
+            "PARTIAL",
+            "INSUFFICIENT",
+            "UNKNOWN"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_evidence_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "available_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "available_relations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "missing_required_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "unmet_relation_requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requiredRelation"
+          }
+        },
+        "corpus_snapshot": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "corpus_sync_time_verified": {
+          "const": false
+        },
+        "corpus_limitation": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "caller_declared_bounded_evidence_requirements",
+            "query_coverage_unknown"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "reason_codes",
+        "missing_evidence_types",
+        "available_records",
+        "available_relations",
+        "missing_required_ids",
+        "unmet_relation_requirements",
+        "corpus_snapshot",
+        "corpus_sync_time_verified",
+        "corpus_limitation",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "range": {
+      "type": "object",
+      "properties": {
+        "block_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "utf8_range": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "full_text",
+            "reference_or_unknown_not_fetched"
+          ]
+        }
+      },
+      "required": [
+        "block_index",
+        "utf8_range",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "map": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "canonical_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "conversation_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "span_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:kouhai:history:retrieval:v1#/$defs/source"
+          }
+        },
+        "content_ranges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/range"
+          }
+        },
+        "preservation_status": {
+          "type": "string"
+        },
+        "content_state": {
+          "enum": [
+            "partial_or_nontext",
+            "full_available_canonical_text"
+          ]
+        },
+        "node_key": {
+          "type": "string"
+        },
+        "branches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "span_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "boundaries": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:kouhai:evidence:bundle:v1#/$defs/branch"
+                }
+              }
+            },
+            "required": [
+              "span_id",
+              "boundaries"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "block_id",
+        "evidence_id",
+        "canonical_id",
+        "conversation_id",
+        "span_ids",
+        "sources",
+        "content_ranges",
+        "preservation_status",
+        "content_state",
+        "node_key",
+        "branches"
+      ],
+      "additionalProperties": false
+    },
+    "omission": {
+      "type": "object",
+      "properties": {
+        "span_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "canonical_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "reason": {
+          "enum": [
+            "whole_span_omitted_for_budget",
+            "record_body_omitted_graph_retained",
+            "compilation_unavailable_invalid_model_profile",
+            "compilation_unavailable_unsupported_tokenizer"
+          ]
+        }
+      },
+      "required": [
+        "span_id",
+        "canonical_ids",
+        "evidence_ids",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "boundary": {
+      "type": "object",
+      "properties": {
+        "output_trust": {
+          "const": "model_generated_output"
+        },
+        "context_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_map_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "allowed_source_block_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "tool_execution_authorized": {
+          "const": false
+        },
+        "external_call_authorized": {
+          "const": false
+        }
+      },
+      "required": [
+        "output_trust",
+        "context_digest",
+        "source_map_digest",
+        "allowed_source_block_ids",
+        "tool_execution_authorized",
+        "external_call_authorized"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

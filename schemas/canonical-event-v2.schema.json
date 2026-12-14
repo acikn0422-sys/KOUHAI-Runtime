@@ -1,0 +1,1025 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kouhai:canonical:v2",
+  "title": "KOUHAI Canonical Event v2 (bounded large sources)",
+  "$comment": "Capacity-versioned extension of v1; unchanged fields, identity and content semantics. v1 remains limited to 2 MiB.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "kouhai.canonical.v2"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "source",
+    "events",
+    "issues"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "locator": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "json"
+            },
+            "pointer": {
+              "type": "string",
+              "pattern": "^(?:/(?:[^~]|~[01])*)*$"
+            },
+            "byte_range": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "pointer",
+            "byte_range"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "bytes"
+            },
+            "byte_range": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "byte_range"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "stringField": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "missing"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "null"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "value"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "unknown"
+            },
+            "raw": {
+              "$ref": "#/$defs/locator"
+            }
+          },
+          "required": [
+            "state",
+            "raw"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "childrenField": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "missing"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "null"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "value"
+            },
+            "value": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "state",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "unknown"
+            },
+            "raw": {
+              "$ref": "#/$defs/locator"
+            }
+          },
+          "required": [
+            "state",
+            "raw"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "identity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "resolved"
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "state",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "unresolved"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "timestamp": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "missing"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "null"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "unix_seconds"
+            },
+            "lexeme": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+            }
+          },
+          "required": [
+            "state",
+            "lexeme"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "unknown"
+            },
+            "raw": {
+              "$ref": "#/$defs/locator"
+            }
+          },
+          "required": [
+            "state",
+            "raw"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string"
+            },
+            "raw": {
+              "$ref": "#/$defs/locator"
+            }
+          },
+          "required": [
+            "kind",
+            "text",
+            "raw"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "reference"
+            },
+            "reference_kind": {
+              "enum": [
+                "image",
+                "audio",
+                "video",
+                "file"
+              ]
+            },
+            "reference": {
+              "$ref": "#/$defs/stringField"
+            },
+            "availability": {
+              "const": "unverified"
+            },
+            "raw": {
+              "$ref": "#/$defs/locator"
+            }
+          },
+          "required": [
+            "kind",
+            "reference_kind",
+            "reference",
+            "availability",
+            "raw"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unknown"
+            },
+            "raw": {
+              "$ref": "#/$defs/locator"
+            }
+          },
+          "required": [
+            "kind",
+            "raw"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "attachment": {
+      "type": "object",
+      "properties": {
+        "external_id": {
+          "$ref": "#/$defs/stringField"
+        },
+        "path_hint": {
+          "$ref": "#/$defs/stringField"
+        },
+        "availability": {
+          "const": "unverified"
+        },
+        "raw": {
+          "$ref": "#/$defs/locator"
+        },
+        "unhandled": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "external_id",
+        "path_hint",
+        "availability",
+        "raw",
+        "unhandled"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "external_id": {
+          "$ref": "#/$defs/stringField"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "version_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "role": {
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant",
+            "tool",
+            "unknown"
+          ]
+        },
+        "original_role": {
+          "$ref": "#/$defs/stringField"
+        },
+        "author_name": {
+          "$ref": "#/$defs/stringField"
+        },
+        "recipient": {
+          "$ref": "#/$defs/stringField"
+        },
+        "create_time": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "update_time": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "content_type": {
+          "$ref": "#/$defs/stringField"
+        },
+        "content": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "missing"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "null"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "value"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/block"
+                  }
+                }
+              },
+              "required": [
+                "state",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "unknown"
+                },
+                "raw": {
+                  "$ref": "#/$defs/locator"
+                }
+              },
+              "required": [
+                "state",
+                "raw"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "attachments": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "missing"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "null"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "value"
+                },
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/attachment"
+                  }
+                }
+              },
+              "required": [
+                "state",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "unknown"
+                },
+                "raw": {
+                  "$ref": "#/$defs/locator"
+                }
+              },
+              "required": [
+                "state",
+                "raw"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "raw": {
+          "$ref": "#/$defs/locator"
+        },
+        "unhandled": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "external_id",
+        "identity",
+        "version_sha256",
+        "role",
+        "original_role",
+        "author_name",
+        "recipient",
+        "create_time",
+        "update_time",
+        "content_type",
+        "content",
+        "attachments",
+        "raw",
+        "unhandled"
+      ],
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "mapping_key": {
+          "type": "string"
+        },
+        "embedded_id": {
+          "$ref": "#/$defs/stringField"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "parent": {
+          "$ref": "#/$defs/stringField"
+        },
+        "children": {
+          "$ref": "#/$defs/childrenField"
+        },
+        "message": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "missing"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "null"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "value"
+                },
+                "value": {
+                  "$ref": "#/$defs/message"
+                }
+              },
+              "required": [
+                "state",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "unknown"
+                },
+                "raw": {
+                  "$ref": "#/$defs/locator"
+                }
+              },
+              "required": [
+                "state",
+                "raw"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "raw": {
+          "$ref": "#/$defs/locator"
+        },
+        "unhandled": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "mapping_key",
+        "embedded_id",
+        "identity",
+        "parent",
+        "children",
+        "message",
+        "raw",
+        "unhandled"
+      ],
+      "additionalProperties": false
+    },
+    "activePath": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "resolved"
+            },
+            "node_keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "node_keys"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "unresolved"
+            },
+            "node_keys": {
+              "type": "array",
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "node_keys"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "conversation_snapshot",
+            "opaque_document"
+          ]
+        },
+        "occurrence_key": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "external_id": {
+          "$ref": "#/$defs/stringField"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "title": {
+          "$ref": "#/$defs/stringField"
+        },
+        "create_time": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "update_time": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "current_node": {
+          "$ref": "#/$defs/stringField"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "active_path": {
+          "$ref": "#/$defs/activePath"
+        },
+        "raw": {
+          "$ref": "#/$defs/locator"
+        },
+        "unhandled": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "occurrence_key",
+        "external_id",
+        "identity",
+        "title",
+        "create_time",
+        "update_time",
+        "current_node",
+        "nodes",
+        "active_path",
+        "raw",
+        "unhandled"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "opaque_document"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "nodes": {
+                "maxItems": 0
+              },
+              "identity": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "const": "unresolved"
+                  }
+                },
+                "required": [
+                  "state"
+                ],
+                "additionalProperties": false
+              },
+              "active_path": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": "unresolved"
+                  },
+                  "node_keys": {
+                    "type": "array",
+                    "maxItems": 0
+                  }
+                },
+                "required": [
+                  "status",
+                  "node_keys"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._-]{1,128}$"
+        },
+        "batch_label": {
+          "type": "string"
+        },
+        "input_path_hint": {
+          "$ref": "#/$defs/stringField"
+        },
+        "format": {
+          "enum": [
+            "chatgpt_mapping_json",
+            "markdown"
+          ]
+        },
+        "provenance": {
+          "enum": [
+            "synthetic",
+            "claimed_original_export",
+            "manual_transcript",
+            "assistant_summary"
+          ]
+        },
+        "fidelity": {
+          "enum": [
+            "verbatim_record",
+            "summary",
+            "unknown"
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "synthetic",
+            "partial"
+          ]
+        },
+        "authenticity": {
+          "const": "unverified"
+        },
+        "raw_utf8": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 67108864
+        }
+      },
+      "required": [
+        "namespace",
+        "batch_label",
+        "input_path_hint",
+        "format",
+        "provenance",
+        "fidelity",
+        "coverage",
+        "authenticity",
+        "raw_utf8",
+        "sha256",
+        "byte_length"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provenance": {
+                "const": "synthetic"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "coverage": {
+                "const": "synthetic"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "coverage": {
+                "const": "partial"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provenance": {
+                "const": "assistant_summary"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "fidelity": {
+                "const": "summary"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "unknown_field",
+            "unknown_payload",
+            "missing_field",
+            "null_field",
+            "invalid_field",
+            "unknown_role",
+            "unresolved_identity",
+            "duplicate_identity",
+            "node_id_mismatch",
+            "dangling_parent",
+            "dangling_child",
+            "edge_mismatch",
+            "cycle",
+            "invalid_root_count",
+            "invalid_current_node",
+            "path_unresolved",
+            "attachment_unverified",
+            "unknown_timestamp",
+            "empty_mapping",
+            "unsupported_mapping",
+            "unsupported_document",
+            "summary_not_transcript"
+          ]
+        },
+        "raw": {
+          "$ref": "#/$defs/locator"
+        }
+      },
+      "required": [
+        "code",
+        "raw"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

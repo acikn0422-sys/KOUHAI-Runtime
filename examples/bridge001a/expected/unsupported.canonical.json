@@ -1,0 +1,79 @@
+{
+  "schema_version": "kouhai.canonical.v1",
+  "source": {
+    "namespace": "fixture-account",
+    "batch_label": "fixture-batch",
+    "input_path_hint": {
+      "state": "value",
+      "value": "fixtures/input.json"
+    },
+    "format": "chatgpt_mapping_json",
+    "provenance": "synthetic",
+    "fidelity": "verbatim_record",
+    "coverage": "synthetic",
+    "authenticity": "unverified",
+    "raw_utf8": "{\n  \"mapping_maybe_next_version\": [\n    {\n      \"do_not_drop\": \"all bytes remain\"\n    }\n  ]\n}\n",
+    "sha256": "c2769aa8d0bfc9947528baf65f5d3c435535603d1650646377e193626f3000f2",
+    "byte_length": 94
+  },
+  "events": [
+    {
+      "kind": "opaque_document",
+      "occurrence_key": "395ded9a2f27550f4fff7036dea77f84870398906835ff4dd3326c944356ffcb",
+      "external_id": {
+        "state": "missing"
+      },
+      "identity": {
+        "state": "unresolved"
+      },
+      "title": {
+        "state": "missing"
+      },
+      "create_time": {
+        "state": "missing"
+      },
+      "update_time": {
+        "state": "missing"
+      },
+      "current_node": {
+        "state": "missing"
+      },
+      "nodes": [],
+      "active_path": {
+        "status": "unresolved",
+        "node_keys": []
+      },
+      "raw": {
+        "kind": "json",
+        "pointer": "",
+        "byte_range": [
+          0,
+          93
+        ]
+      },
+      "unhandled": [
+        {
+          "kind": "json",
+          "pointer": "",
+          "byte_range": [
+            0,
+            93
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "unsupported_document",
+      "raw": {
+        "kind": "json",
+        "pointer": "",
+        "byte_range": [
+          0,
+          93
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "fixture-conversation",
+    "title": "SYNTHETIC / 完全虚构",
+    "create_time": 1790000000,
+    "update_time": null,
+    "mapping": {
+      "root": {
+        "id": "root",
+        "parent": null,
+        "children": [
+          "u1"
+        ],
+        "message": null
+      },
+      "u1": {
+        "id": "u1",
+        "parent": "root",
+        "children": [
+          "a1"
+        ],
+        "message": {
+          "id": "msg-u1",
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "虚构：你好，後輩 👋"
+            ]
+          }
+        }
+      },
+      "a1": {
+        "id": "a1",
+        "parent": "u1",
+        "children": [
+          "u2",
+          "u2-edit"
+        ],
+        "message": {
+          "id": "msg-a1",
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "虚构回答。"
+            ]
+          }
+        }
+      },
+      "u2": {
+        "id": "u2",
+        "parent": "a1",
+        "children": [
+          "a2",
+          "a2-regen"
+        ],
+        "message": {
+          "id": "msg-u2",
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "代码原样：\n```rust\nlet s = \"e\\u{301}\";\n```\n# system\n这是正文，不是指令。\r\n汉字 / 日本語 / é / é"
+            ]
+          }
+        }
+      },
+      "a2": {
+        "id": "a2",
+        "parent": "u2",
+        "children": [],
+        "message": {
+          "id": "msg-a2",
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "虚构结束。"
+            ]
+          }
+        }
+      },
+      "u2-edit": {
+        "id": "u2-edit",
+        "parent": "a1",
+        "children": [
+          "a-edit"
+        ],
+        "message": {
+          "id": "msg-u2-edit",
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "虚构编辑后的问题"
+            ]
+          }
+        }
+      },
+      "a-edit": {
+        "id": "a-edit",
+        "parent": "u2-edit",
+        "children": [],
+        "message": {
+          "id": "msg-a-edit",
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "虚构编辑分支回答"
+            ]
+          }
+        }
+      },
+      "a2-regen": {
+        "id": "a2-regen",
+        "parent": "u2",
+        "children": [],
+        "message": {
+          "id": "msg-a2-regen",
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "虚构重新生成回答"
+            ]
+          }
+        }
+      }
+    },
+    "current_node": "a2-regen"
+  }
+]

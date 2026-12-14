@@ -1,0 +1,488 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kouhai:bridge:import-report:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "kouhai.bridge.import-report.v1"
+    },
+    "importer_version": {
+      "const": "kouhai.bridge.importer.b456.v1"
+    },
+    "canonical_schema_version": {
+      "const": "kouhai.canonical.v1"
+    },
+    "attempt_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "batch_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_format": {
+      "const": "chatgpt_mapping_json"
+    },
+    "execution_mode": {
+      "enum": [
+        "dry_run",
+        "commit",
+        "recovery"
+      ]
+    },
+    "started_at_unix_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ended_at_unix_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "final_status": {
+      "enum": [
+        "running",
+        "staging",
+        "aborted",
+        "dry_run",
+        "committed",
+        "no_op",
+        "rejected",
+        "runtime_failed",
+        "recovery_required",
+        "recovered"
+      ]
+    },
+    "previously_committed_batch": {
+      "type": "boolean"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conversations_seen": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nodes_seen": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "messages_seen": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canonical_records_produced": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "new_records": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unchanged_records": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conflicts": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "invalid_records": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quarantined_records": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "committed_records": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "conversations_seen",
+        "nodes_seen",
+        "messages_seen",
+        "canonical_records_produced",
+        "new_records",
+        "unchanged_records",
+        "conflicts",
+        "invalid_records",
+        "quarantined_records",
+        "committed_records"
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fatal_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "diagnostic_codes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "severity": {
+                "enum": [
+                  "fatal",
+                  "error",
+                  "warning",
+                  "info"
+                ]
+              },
+              "source_reference": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "source_sha256": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "byte_range": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "event_index": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "node_index": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "source_sha256",
+                  "byte_range",
+                  "event_index",
+                  "node_index"
+                ]
+              },
+              "canonical_identity": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "context": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "conversation_identity": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "severity",
+              "source_reference",
+              "canonical_identity",
+              "explanation",
+              "context",
+              "conversation_identity"
+            ]
+          }
+        }
+      },
+      "required": [
+        "fatal_count",
+        "error_count",
+        "warning_count",
+        "diagnostic_codes",
+        "diagnostics"
+      ]
+    },
+    "transaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "staging_status": {
+          "enum": [
+            "not_requested",
+            "staging",
+            "prepared",
+            "complete",
+            "aborted"
+          ]
+        },
+        "commit_status": {
+          "enum": [
+            "not_requested",
+            "rejected",
+            "committed",
+            "no_op",
+            "not_committed",
+            "verified"
+          ]
+        },
+        "recovery_status": {
+          "enum": [
+            "not_required",
+            "not_started",
+            "required",
+            "recovered"
+          ]
+        },
+        "files_planned": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "files_published": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "database_transaction_result": {
+          "enum": [
+            "not_started",
+            "committed",
+            "consistent",
+            "quarantine_committed",
+            "audit_committed"
+          ]
+        },
+        "persistent_changes": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "staging_status",
+        "commit_status",
+        "recovery_status",
+        "files_planned",
+        "files_published",
+        "database_transaction_result",
+        "persistent_changes"
+      ]
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manifest_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_digests": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "identity_schema_compatible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source_sha256",
+        "manifest_sha256",
+        "output_digests",
+        "identity_schema_compatible"
+      ]
+    },
+    "recovery_batches": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "importer_version",
+    "canonical_schema_version",
+    "attempt_id",
+    "batch_id",
+    "source_format",
+    "execution_mode",
+    "started_at_unix_ms",
+    "ended_at_unix_ms",
+    "final_status",
+    "previously_committed_batch",
+    "counts",
+    "validation",
+    "transaction",
+    "integrity",
+    "recovery_batches"
+  ]
+}

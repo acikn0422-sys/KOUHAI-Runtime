@@ -1,0 +1,599 @@
+{
+  "schema_version": "kouhai.canonical.v1",
+  "source": {
+    "namespace": "fixture-account",
+    "batch_label": "fixture-batch",
+    "input_path_hint": {
+      "state": "value",
+      "value": "fixtures/input.json"
+    },
+    "format": "chatgpt_mapping_json",
+    "provenance": "synthetic",
+    "fidelity": "verbatim_record",
+    "coverage": "synthetic",
+    "authenticity": "unverified",
+    "raw_utf8": "[\n  {\n    \"id\": \"fixture-media\",\n    \"title\": \"SYNTHETIC / 完全虚构\",\n    \"create_time\": 1790000000,\n    \"update_time\": null,\n    \"mapping\": {\n      \"r/~\": {\n        \"id\": \"r/~\",\n        \"parent\": null,\n        \"children\": [\n          \"u/~\"\n        ],\n        \"message\": null\n      },\n      \"u/~\": {\n        \"id\": \"u/~\",\n        \"parent\": \"r/~\",\n        \"children\": [],\n        \"message\": {\n          \"id\": \"fixture-media-message\",\n          \"author\": {\n            \"role\": \"user\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"multimodal_text\",\n            \"parts\": [\n              \"虚构媒体引用；没有附件文件。\",\n              {\n                \"content_type\": \"image_asset_pointer\",\n                \"asset_pointer\": \"fixture://image/not-fetched\",\n                \"future_detail\": {\n                  \"keep\": true\n                }\n              },\n              {\n                \"content_type\": \"audio_asset_pointer\",\n                \"asset_pointer\": \"fixture://audio/not-fetched\",\n                \"future_detail\": {\n                  \"keep\": true\n                }\n              },\n              {\n                \"content_type\": \"video_asset_pointer\",\n                \"asset_pointer\": \"fixture://video/not-fetched\",\n                \"future_detail\": {\n                  \"keep\": true\n                }\n              },\n              {\n                \"content_type\": \"file_asset_pointer\",\n                \"asset_pointer\": \"fixture://file/not-fetched\",\n                \"future_detail\": {\n                  \"keep\": true\n                }\n              },\n              {\n                \"content_type\": \"unknown_future\",\n                \"raw\": {\n                  \"very_large\": 123456789012345678901234567890,\n                  \"precise\": 1.2345678901234567\n                }\n              },\n              null,\n              42\n            ]\n          },\n          \"metadata\": {\n            \"attachments\": [\n              {\n                \"id\": \"fixture-attachment\",\n                \"path\": \"../../PRIVATE_DO_NOT_READ\",\n                \"name\": \"虚构.txt\"\n              },\n              {\n                \"id\": null,\n                \"path\": \"https://invalid.example/do-not-fetch\"\n              },\n              12\n            ],\n            \"future_media\": true\n          }\n        }\n      }\n    },\n    \"current_node\": \"u/~\"\n  }\n]\n",
+    "sha256": "f06fd4c170a0fc23978e60e798a370194e6cfb3d6be97ef4aaa19f19ee7b29b2",
+    "byte_length": 2445
+  },
+  "events": [
+    {
+      "kind": "conversation_snapshot",
+      "occurrence_key": "cc1a0ee3a27208aa7d0483d398d26d93045639d47ea6a13c68efabeaac1ad27e",
+      "external_id": {
+        "state": "value",
+        "value": "fixture-media"
+      },
+      "identity": {
+        "state": "resolved",
+        "key": "8e6b36f24d3cc69f94350d1a4b8f5d1d8ad0eaad646489157301d226218e0b79"
+      },
+      "title": {
+        "state": "value",
+        "value": "SYNTHETIC / 完全虚构"
+      },
+      "create_time": {
+        "state": "unix_seconds",
+        "lexeme": "1790000000"
+      },
+      "update_time": {
+        "state": "null"
+      },
+      "current_node": {
+        "state": "value",
+        "value": "u/~"
+      },
+      "nodes": [
+        {
+          "mapping_key": "r/~",
+          "embedded_id": {
+            "state": "value",
+            "value": "r/~"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "a60ed1f691e64a3f50b039a2703ad94d39a93959ef31c48b89c75f334a33bee6"
+          },
+          "parent": {
+            "state": "null"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "u/~"
+            ]
+          },
+          "message": {
+            "state": "null"
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/r~1~0",
+            "byte_range": [
+              160,
+              287
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "u/~",
+          "embedded_id": {
+            "state": "value",
+            "value": "u/~"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "f99e0aaab77b7f4e847a787fc58c5f9cfb8e90f5e20105c1752d2c1ca9657faf"
+          },
+          "parent": {
+            "state": "value",
+            "value": "r/~"
+          },
+          "children": {
+            "state": "value",
+            "value": []
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "fixture-media-message"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "abe8d3b7c94024ffa13e6a99d9d72d0f01c753d5e93c4cd71966b74a7d52d491"
+              },
+              "version_sha256": "b49599343635274579bddb938b680e8da6d34b27e5145f972370e625dfd8baa5",
+              "role": "user",
+              "original_role": {
+                "state": "value",
+                "value": "user"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "multimodal_text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "虚构媒体引用；没有附件文件。",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/content/parts/0",
+                      "byte_range": [
+                        677,
+                        721
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "reference",
+                    "reference_kind": "image",
+                    "reference": {
+                      "state": "value",
+                      "value": "fixture://image/not-fetched"
+                    },
+                    "availability": "unverified",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/content/parts/1",
+                      "byte_range": [
+                        737,
+                        957
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "reference",
+                    "reference_kind": "audio",
+                    "reference": {
+                      "state": "value",
+                      "value": "fixture://audio/not-fetched"
+                    },
+                    "availability": "unverified",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/content/parts/2",
+                      "byte_range": [
+                        973,
+                        1193
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "reference",
+                    "reference_kind": "video",
+                    "reference": {
+                      "state": "value",
+                      "value": "fixture://video/not-fetched"
+                    },
+                    "availability": "unverified",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/content/parts/3",
+                      "byte_range": [
+                        1209,
+                        1429
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "reference",
+                    "reference_kind": "file",
+                    "reference": {
+                      "state": "value",
+                      "value": "fixture://file/not-fetched"
+                    },
+                    "availability": "unverified",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/content/parts/4",
+                      "byte_range": [
+                        1445,
+                        1663
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/content/parts/5",
+                      "byte_range": [
+                        1679,
+                        1901
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/content/parts/6",
+                      "byte_range": [
+                        1917,
+                        1921
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/content/parts/7",
+                      "byte_range": [
+                        1937,
+                        1939
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "value",
+                "value": [
+                  {
+                    "external_id": {
+                      "state": "value",
+                      "value": "fixture-attachment"
+                    },
+                    "path_hint": {
+                      "state": "value",
+                      "value": "../../PRIVATE_DO_NOT_READ"
+                    },
+                    "availability": "unverified",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/metadata/attachments/0",
+                      "byte_range": [
+                        2034,
+                        2185
+                      ]
+                    },
+                    "unhandled": [
+                      {
+                        "kind": "json",
+                        "pointer": "/0/mapping/u~1~0/message/metadata/attachments/0/name",
+                        "byte_range": [
+                          2157,
+                          2169
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "external_id": {
+                      "state": "null"
+                    },
+                    "path_hint": {
+                      "state": "value",
+                      "value": "https://invalid.example/do-not-fetch"
+                    },
+                    "availability": "unverified",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/metadata/attachments/1",
+                      "byte_range": [
+                        2201,
+                        2309
+                      ]
+                    },
+                    "unhandled": []
+                  },
+                  {
+                    "external_id": {
+                      "state": "missing"
+                    },
+                    "path_hint": {
+                      "state": "missing"
+                    },
+                    "availability": "unverified",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/u~1~0/message/metadata/attachments/2",
+                      "byte_range": [
+                        2325,
+                        2327
+                      ]
+                    },
+                    "unhandled": [
+                      {
+                        "kind": "json",
+                        "pointer": "/0/mapping/u~1~0/message/metadata/attachments/2",
+                        "byte_range": [
+                          2325,
+                          2327
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/u~1~0/message",
+                "byte_range": [
+                  393,
+                  2397
+                ]
+              },
+              "unhandled": [
+                {
+                  "kind": "json",
+                  "pointer": "/0/mapping/u~1~0/message/metadata/future_media",
+                  "byte_range": [
+                    2371,
+                    2375
+                  ]
+                },
+                {
+                  "kind": "json",
+                  "pointer": "/0/mapping/u~1~0/message/content/parts/1/future_detail",
+                  "byte_range": [
+                    891,
+                    941
+                  ]
+                },
+                {
+                  "kind": "json",
+                  "pointer": "/0/mapping/u~1~0/message/content/parts/2/future_detail",
+                  "byte_range": [
+                    1127,
+                    1177
+                  ]
+                },
+                {
+                  "kind": "json",
+                  "pointer": "/0/mapping/u~1~0/message/content/parts/3/future_detail",
+                  "byte_range": [
+                    1363,
+                    1413
+                  ]
+                },
+                {
+                  "kind": "json",
+                  "pointer": "/0/mapping/u~1~0/message/content/parts/4/future_detail",
+                  "byte_range": [
+                    1597,
+                    1647
+                  ]
+                }
+              ]
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/u~1~0",
+            "byte_range": [
+              302,
+              2405
+            ]
+          },
+          "unhandled": []
+        }
+      ],
+      "active_path": {
+        "status": "resolved",
+        "node_keys": [
+          "r/~",
+          "u/~"
+        ]
+      },
+      "raw": {
+        "kind": "json",
+        "pointer": "/0",
+        "byte_range": [
+          4,
+          2442
+        ]
+      },
+      "unhandled": []
+    }
+  ],
+  "issues": [
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/metadata/future_media",
+        "byte_range": [
+          2371,
+          2375
+        ]
+      }
+    },
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/1/future_detail",
+        "byte_range": [
+          891,
+          941
+        ]
+      }
+    },
+    {
+      "code": "attachment_unverified",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/1",
+        "byte_range": [
+          737,
+          957
+        ]
+      }
+    },
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/2/future_detail",
+        "byte_range": [
+          1127,
+          1177
+        ]
+      }
+    },
+    {
+      "code": "attachment_unverified",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/2",
+        "byte_range": [
+          973,
+          1193
+        ]
+      }
+    },
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/3/future_detail",
+        "byte_range": [
+          1363,
+          1413
+        ]
+      }
+    },
+    {
+      "code": "attachment_unverified",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/3",
+        "byte_range": [
+          1209,
+          1429
+        ]
+      }
+    },
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/4/future_detail",
+        "byte_range": [
+          1597,
+          1647
+        ]
+      }
+    },
+    {
+      "code": "attachment_unverified",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/4",
+        "byte_range": [
+          1445,
+          1663
+        ]
+      }
+    },
+    {
+      "code": "unknown_payload",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/5",
+        "byte_range": [
+          1679,
+          1901
+        ]
+      }
+    },
+    {
+      "code": "unknown_payload",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/6",
+        "byte_range": [
+          1917,
+          1921
+        ]
+      }
+    },
+    {
+      "code": "unknown_payload",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/content/parts/7",
+        "byte_range": [
+          1937,
+          1939
+        ]
+      }
+    },
+    {
+      "code": "attachment_unverified",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/metadata/attachments/0",
+        "byte_range": [
+          2034,
+          2185
+        ]
+      }
+    },
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/metadata/attachments/0/name",
+        "byte_range": [
+          2157,
+          2169
+        ]
+      }
+    },
+    {
+      "code": "attachment_unverified",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/metadata/attachments/1",
+        "byte_range": [
+          2201,
+          2309
+        ]
+      }
+    },
+    {
+      "code": "attachment_unverified",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/metadata/attachments/2",
+        "byte_range": [
+          2325,
+          2327
+        ]
+      }
+    },
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/u~1~0/message/metadata/attachments/2",
+        "byte_range": [
+          2325,
+          2327
+        ]
+      }
+    }
+  ]
+}

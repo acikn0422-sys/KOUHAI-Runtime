@@ -1,0 +1,7 @@
+CREATE TABLE context_reviews(
+ token TEXT PRIMARY KEY,record_json TEXT NOT NULL,sha256 TEXT NOT NULL,
+ expires_at INTEGER NOT NULL,consumed INTEGER NOT NULL DEFAULT 0 CHECK(consumed IN (0,1))
+) STRICT;
+CREATE TABLE context_grants(
+ id TEXT PRIMARY KEY,record_json TEXT NOT NULL,sha256 TEXT NOT NULL
+) STRICT;

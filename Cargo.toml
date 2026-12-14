@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/kouhai-core", "crates/kouhai-bridge"]
+resolver = "2"

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "fixture-media",
+    "title": "SYNTHETIC / 完全虚构",
+    "create_time": 1790000000,
+    "update_time": null,
+    "mapping": {
+      "r/~": {
+        "id": "r/~",
+        "parent": null,
+        "children": [
+          "u/~"
+        ],
+        "message": null
+      },
+      "u/~": {
+        "id": "u/~",
+        "parent": "r/~",
+        "children": [],
+        "message": {
+          "id": "fixture-media-message",
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "multimodal_text",
+            "parts": [
+              "虚构媒体引用；没有附件文件。",
+              {
+                "content_type": "image_asset_pointer",
+                "asset_pointer": "fixture://image/not-fetched",
+                "future_detail": {
+                  "keep": true
+                }
+              },
+              {
+                "content_type": "audio_asset_pointer",
+                "asset_pointer": "fixture://audio/not-fetched",
+                "future_detail": {
+                  "keep": true
+                }
+              },
+              {
+                "content_type": "video_asset_pointer",
+                "asset_pointer": "fixture://video/not-fetched",
+                "future_detail": {
+                  "keep": true
+                }
+              },
+              {
+                "content_type": "file_asset_pointer",
+                "asset_pointer": "fixture://file/not-fetched",
+                "future_detail": {
+                  "keep": true
+                }
+              },
+              {
+                "content_type": "unknown_future",
+                "raw": {
+                  "very_large": 123456789012345678901234567890,
+                  "precise": 1.2345678901234567
+                }
+              },
+              null,
+              42
+            ]
+          },
+          "metadata": {
+            "attachments": [
+              {
+                "id": "fixture-attachment",
+                "path": "../../PRIVATE_DO_NOT_READ",
+                "name": "虚构.txt"
+              },
+              {
+                "id": null,
+                "path": "https://invalid.example/do-not-fetch"
+              },
+              12
+            ],
+            "future_media": true
+          }
+        }
+      }
+    },
+    "current_node": "u/~"
+  }
+]

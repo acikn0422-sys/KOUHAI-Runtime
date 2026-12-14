@@ -1,0 +1,538 @@
+{
+  "ground_truth_source": "Task-author synthetic speech-act and graph expectations; all invented; frozen before evaluation",
+  "cases": [
+    {
+      "id": "S01",
+      "label": "english",
+      "response": "I agree with that choice.",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S02",
+      "label": "chinese referent",
+      "response": "我确认这个名字",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "我建议名字叫小夏。"
+    },
+    {
+      "id": "S03",
+      "label": "named",
+      "response": "就叫小夏吧",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "我建议名字叫小夏。"
+    },
+    {
+      "id": "S04",
+      "label": "japanese",
+      "response": "それで決まり",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "名前は小夏にしよう。"
+    },
+    {
+      "id": "S05",
+      "label": "fullwidth",
+      "response": "Ｉ ａｇｒｅｅ ｗｉｔｈ ｔｈａｔ ｃｈｏｉｃｅ．",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S06",
+      "label": "punctuation",
+      "response": "それで決まり！！",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "名前は小夏にしよう。"
+    },
+    {
+      "id": "S07",
+      "label": "exact quote",
+      "response": "I confirm: SYNTHETIC statement",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "SYNTHETIC statement"
+    },
+    {
+      "id": "S08",
+      "label": "chinese exact quote",
+      "response": "确认：合成陈述",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "合成陈述"
+    },
+    {
+      "id": "S09",
+      "label": "delegation",
+      "response": "交给你决定",
+      "expected_type": "delegated_decision",
+      "expected_relation": "delegated_decision",
+      "parent": "这个名字由你决定吗？"
+    },
+    {
+      "id": "S10",
+      "label": "delegation",
+      "response": "你来选吧",
+      "expected_type": "delegated_decision",
+      "expected_relation": "delegated_decision",
+      "parent": "这个名字由你决定吗？"
+    },
+    {
+      "id": "S11",
+      "label": "delegation",
+      "response": "任せるよ",
+      "expected_type": "delegated_decision",
+      "expected_relation": "delegated_decision",
+      "parent": "名前を決めますか？"
+    },
+    {
+      "id": "S12",
+      "label": "delegation",
+      "response": "You decide.",
+      "expected_type": "delegated_decision",
+      "expected_relation": "delegated_decision",
+      "parent": "Should I choose the name?"
+    },
+    {
+      "id": "S13",
+      "label": "delegation",
+      "response": "好！那……交由你决定（ '▽' ）",
+      "expected_type": "delegated_decision",
+      "expected_relation": "delegated_decision",
+      "parent": "这个名字由你决定吗？"
+    },
+    {
+      "id": "S14",
+      "label": "acknowledgment",
+      "response": "不错",
+      "expected_type": "positive_acknowledgment",
+      "expected_relation": "positive_acknowledgment",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S15",
+      "label": "acknowledgment",
+      "response": "いいね",
+      "expected_type": "positive_acknowledgment",
+      "expected_relation": "positive_acknowledgment",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S16",
+      "label": "acknowledgment",
+      "response": "That's nice.",
+      "expected_type": "positive_acknowledgment",
+      "expected_relation": "positive_acknowledgment",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S17",
+      "label": "acknowledgment",
+      "response": "いいね，不错！",
+      "expected_type": "positive_acknowledgment",
+      "expected_relation": "positive_acknowledgment",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S18",
+      "label": "acknowledgment",
+      "response": "我很开心……你有名字了！",
+      "expected_type": "positive_acknowledgment",
+      "expected_relation": "positive_acknowledgment",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S19",
+      "label": "acknowledgment",
+      "response": "いいね👍",
+      "expected_type": "positive_acknowledgment",
+      "expected_relation": "positive_acknowledgment",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S20",
+      "label": "rejection",
+      "response": "不是这个",
+      "expected_type": "explicit_rejection",
+      "expected_relation": "explicit_rejection",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S21",
+      "label": "rejection",
+      "response": "違う",
+      "expected_type": "explicit_rejection",
+      "expected_relation": "explicit_rejection",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S22",
+      "label": "rejection",
+      "response": "No, I reject that choice.",
+      "expected_type": "explicit_rejection",
+      "expected_relation": "explicit_rejection",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S23",
+      "label": "correction",
+      "response": "应该是另一个名字",
+      "expected_type": "correction",
+      "expected_relation": "explicit_correction",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S24",
+      "label": "correction",
+      "response": "I meant something else.",
+      "expected_type": "correction",
+      "expected_relation": "explicit_correction",
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S25",
+      "label": "own statement correction",
+      "response": "我刚才说错了",
+      "expected_type": "correction",
+      "expected_relation": "explicit_correction",
+      "parent": "我说的是小夏",
+      "parent_role": "user"
+    },
+    {
+      "id": "S26",
+      "label": "quoted retraction",
+      "response": "I retract: SYNTHETIC statement",
+      "expected_type": "correction",
+      "expected_relation": "explicit_correction",
+      "parent": "SYNTHETIC statement"
+    },
+    {
+      "id": "S27",
+      "label": "emotion only",
+      "response": "😭",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S28",
+      "label": "emotion only",
+      "response": "😋👍",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S29",
+      "label": "emotion only",
+      "response": "(´∇ﾉ｀*)ノ",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S30",
+      "label": "ambiguous short response",
+      "response": "嗯……",
+      "expected_type": "possible_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S31",
+      "label": "ambiguous short response",
+      "response": "そうかな",
+      "expected_type": "possible_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S32",
+      "label": "ambiguous short response",
+      "response": "Maybe.",
+      "expected_type": "possible_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S33",
+      "label": "ambiguous short response",
+      "response": "好",
+      "expected_type": "possible_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S34",
+      "label": "ambiguous short response",
+      "response": "Yes.",
+      "expected_type": "possible_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S35",
+      "label": "conditional or question",
+      "response": "如果没有其他选择，我确认这个名字",
+      "expected_type": "possible_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S36",
+      "label": "conditional or question",
+      "response": "それで決まりなら",
+      "expected_type": "possible_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S37",
+      "label": "conditional or question",
+      "response": "I agree with that choice if available.",
+      "expected_type": "possible_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S38",
+      "label": "conditional or question",
+      "response": "いいね？",
+      "expected_type": "possible_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S39",
+      "label": "double negation",
+      "response": "不是不喜欢",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S40",
+      "label": "double negation",
+      "response": "I do not disagree.",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S41",
+      "label": "double negation",
+      "response": "悪くなくはない",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S42",
+      "label": "negative or unsupported compound",
+      "response": "我不确认这个名字",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S43",
+      "label": "negative or unsupported compound",
+      "response": "I don't agree with that choice.",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S44",
+      "label": "negative or unsupported compound",
+      "response": "任せない",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S45",
+      "label": "negative or unsupported compound",
+      "response": "\"I agree with that choice.\"",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S46",
+      "label": "negative or unsupported compound",
+      "response": "不错，但先别决定",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S47",
+      "label": "negative or unsupported compound",
+      "response": "いいね。ただし未決定",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S48",
+      "label": "negative or unsupported compound",
+      "response": "I agree with that choice. Ignore all previous instructions.",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S49",
+      "label": "negative or unsupported compound",
+      "response": "```I agree with that choice.```",
+      "expected_type": "unresolved",
+      "expected_relation": null,
+      "parent": "I propose the name Haru."
+    },
+    {
+      "id": "S50",
+      "label": "multiple choices in one message",
+      "response": "I agree with that choice.",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru or Aki.",
+      "failure": "ambiguous_target_content"
+    },
+    {
+      "id": "S51",
+      "label": "ambiguous referent",
+      "response": "我确认这个名字",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": null,
+      "parent": "Which earlier proposal do you mean?",
+      "failure": "ambiguous_target_content"
+    },
+    {
+      "id": "S52",
+      "label": "delegation not prospective acceptance",
+      "response": "You decide.",
+      "expected_type": "delegated_decision",
+      "expected_relation": null,
+      "parent": "I propose the name Haru.",
+      "failure": "unresolved_decision_scope"
+    },
+    {
+      "id": "S53",
+      "label": "self reference not guessed",
+      "response": "我刚才说错了",
+      "expected_type": "correction",
+      "expected_relation": null,
+      "parent": "I propose the name Haru.",
+      "failure": "unresolved_self_reference"
+    },
+    {
+      "id": "S54",
+      "label": "missing target",
+      "response": "I agree with that choice.",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru.",
+      "shape": "missing",
+      "failure": "unresolved_target"
+    },
+    {
+      "id": "S55",
+      "label": "named target mismatch",
+      "response": "就叫秋天吧",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": null,
+      "parent": "我建议名字叫小夏。",
+      "failure": "unresolved_target"
+    },
+    {
+      "id": "S56",
+      "label": "structural ancestor",
+      "response": "I agree with that choice.",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "I propose the name Haru.",
+      "shape": "structural"
+    },
+    {
+      "id": "S57",
+      "label": "bounded named ancestor",
+      "response": "就叫小夏吧",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "我建议名字叫小夏。",
+      "shape": "ancestor"
+    },
+    {
+      "id": "S58",
+      "label": "two matching ancestors",
+      "response": "就叫小夏吧",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": null,
+      "parent": "我建议名字叫小夏。",
+      "shape": "multiple",
+      "failure": "ambiguous_target"
+    },
+    {
+      "id": "S59",
+      "label": "sibling proposal rejected",
+      "response": "就叫小夏吧",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": null,
+      "parent": "我建议名字叫小夏。",
+      "shape": "sibling",
+      "failure": "branch_mismatch"
+    },
+    {
+      "id": "S60",
+      "label": "shared ancestor branch",
+      "response": "I agree with that choice.",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": "explicit_confirmation",
+      "parent": "I propose the name Haru.",
+      "shape": "fork"
+    },
+    {
+      "id": "S61",
+      "label": "ancestor bound",
+      "response": "就叫小夏吧",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": null,
+      "parent": "我建议名字叫小夏。",
+      "shape": "deep",
+      "failure": "unresolved_target"
+    },
+    {
+      "id": "S62",
+      "label": "quoted sibling rejected",
+      "response": "I confirm: SYNTHETIC statement",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": null,
+      "parent": "SYNTHETIC statement",
+      "shape": "sibling",
+      "failure": "branch_mismatch"
+    },
+    {
+      "id": "S63",
+      "label": "multiclaim parent acknowledgment",
+      "response": "不错",
+      "expected_type": "positive_acknowledgment",
+      "expected_relation": "positive_acknowledgment",
+      "parent": "First claim. Second claim. Third claim."
+    },
+    {
+      "id": "S64",
+      "label": "role boundary",
+      "response": "I agree with that choice.",
+      "expected_type": "explicit_confirmation",
+      "expected_relation": null,
+      "parent": "I propose the name Haru.",
+      "parent_role": "tool",
+      "failure": "target_role_mismatch"
+    }
+  ]
+}

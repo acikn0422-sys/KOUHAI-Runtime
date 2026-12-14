@@ -1,0 +1,36 @@
+{
+  "example_only": true,
+  "temporary_store_removed_after_demo": true,
+  "first": {
+    "key": "fictional-library",
+    "revision": 1,
+    "artifact_sha": "a17f047a1f3f5e6c7ee7d8edbe996e235b4c5a83cf4108a8f8dade3469548f0d",
+    "no_op": false
+  },
+  "retry": {
+    "key": "fictional-library",
+    "revision": 1,
+    "artifact_sha": "a17f047a1f3f5e6c7ee7d8edbe996e235b4c5a83cf4108a8f8dade3469548f0d",
+    "no_op": true
+  },
+  "second": {
+    "key": "fictional-library",
+    "revision": 2,
+    "artifact_sha": "a8d5641cf5423ce4ea8f9e75ff9772434db9151d9d30504f11fb373adc7e382b",
+    "no_op": false
+  },
+  "message_versions": 4,
+  "delta_versions": 1,
+  "fixture_unchanged": true,
+  "old_package_rejected": true,
+  "json_bytes": 8568,
+  "markdown_bytes": 15333,
+  "sha256": {
+    "request-v1.json": "34e47482b8540515a01c52a1463e5ecadc5240ebdbac170f1e94e73ede51b8c6",
+    "checkpoint-v1.json": "a17f047a1f3f5e6c7ee7d8edbe996e235b4c5a83cf4108a8f8dade3469548f0d",
+    "delta.json": "7c3f866b6484b6a9124a37b4b16ab1ad6a5778fd727a29413b9483208c361a9b",
+    "request-v2.json": "1caaf20f74635c40c0bf4e7dd53f5a928a933ab073969d52437b8a4aed5e0563",
+    "checkpoint-v2.json": "a8d5641cf5423ce4ea8f9e75ff9772434db9151d9d30504f11fb373adc7e382b",
+    "checkpoint-v2.md": "cfd2d9635fb0d846290a1b19ad08c17c79a8bb67b694143b6726e36b3b5d328c"
+  }
+}

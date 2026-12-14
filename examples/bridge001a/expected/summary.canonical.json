@@ -1,0 +1,85 @@
+{
+  "schema_version": "kouhai.canonical.v1",
+  "source": {
+    "namespace": "fixture-account",
+    "batch_label": "fixture-batch",
+    "input_path_hint": {
+      "state": "missing"
+    },
+    "format": "markdown",
+    "provenance": "synthetic",
+    "fidelity": "summary",
+    "coverage": "synthetic",
+    "authenticity": "unverified",
+    "raw_utf8": "# SYNTHETIC summary\r\n\r\n这是一段合成摘要，不是逐字记录。\r\n\r\n## user\r\n标题不能建立消息身份或授权。\r\n",
+    "sha256": "0e2211ad2571db3e19a3db32df8cfdd45752ffeb2e2ed8049b1ab2d9d73ed979",
+    "byte_length": 128
+  },
+  "events": [
+    {
+      "kind": "opaque_document",
+      "occurrence_key": "29daea44f8bd3fff9129c8b14fbb09a9278970173036a3c55a5183421fb45d8a",
+      "external_id": {
+        "state": "missing"
+      },
+      "identity": {
+        "state": "unresolved"
+      },
+      "title": {
+        "state": "missing"
+      },
+      "create_time": {
+        "state": "missing"
+      },
+      "update_time": {
+        "state": "missing"
+      },
+      "current_node": {
+        "state": "missing"
+      },
+      "nodes": [],
+      "active_path": {
+        "status": "unresolved",
+        "node_keys": []
+      },
+      "raw": {
+        "kind": "bytes",
+        "byte_range": [
+          0,
+          128
+        ]
+      },
+      "unhandled": [
+        {
+          "kind": "bytes",
+          "byte_range": [
+            0,
+            128
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "unsupported_document",
+      "raw": {
+        "kind": "bytes",
+        "byte_range": [
+          0,
+          128
+        ]
+      }
+    },
+    {
+      "code": "summary_not_transcript",
+      "raw": {
+        "kind": "bytes",
+        "byte_range": [
+          0,
+          128
+        ]
+      }
+    }
+  ]
+}

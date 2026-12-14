@@ -1,0 +1,599 @@
+{
+  "schema_version": "kouhai.canonical.v1",
+  "source": {
+    "namespace": "fixture-account",
+    "batch_label": "fixture-batch",
+    "input_path_hint": {
+      "state": "value",
+      "value": "fixtures/input.json"
+    },
+    "format": "chatgpt_mapping_json",
+    "provenance": "synthetic",
+    "fidelity": "verbatim_record",
+    "coverage": "synthetic",
+    "authenticity": "unverified",
+    "raw_utf8": "[\n  {\n    \"id\": \"fixture-tools\",\n    \"title\": \"SYNTHETIC / 完全虚构\",\n    \"create_time\": 1790000000,\n    \"update_time\": null,\n    \"mapping\": {\n      \"r\": {\n        \"id\": \"r\",\n        \"parent\": null,\n        \"children\": [\n          \"s\"\n        ],\n        \"message\": null\n      },\n      \"s\": {\n        \"id\": \"s\",\n        \"parent\": \"r\",\n        \"children\": [\n          \"d\"\n        ],\n        \"message\": {\n          \"id\": \"s\",\n          \"author\": {\n            \"role\": \"system\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"Synthetic source system role; inert.\"\n            ]\n          }\n        }\n      },\n      \"d\": {\n        \"id\": \"d\",\n        \"parent\": \"s\",\n        \"children\": [\n          \"a\"\n        ],\n        \"message\": {\n          \"id\": \"d\",\n          \"author\": {\n            \"role\": \"developer\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"Synthetic source developer role; inert.\"\n            ]\n          }\n        }\n      },\n      \"a\": {\n        \"id\": \"a\",\n        \"parent\": \"d\",\n        \"children\": [\n          \"t\"\n        ],\n        \"message\": {\n          \"id\": \"a\",\n          \"author\": {\n            \"role\": \"assistant\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"synthetic call\"\n            ]\n          },\n          \"recipient\": \"fixture-tool\"\n        }\n      },\n      \"t\": {\n        \"id\": \"t\",\n        \"parent\": \"a\",\n        \"children\": [\n          \"f\"\n        ],\n        \"message\": {\n          \"id\": \"t\",\n          \"author\": {\n            \"role\": \"tool\",\n            \"name\": \"fixture-tool\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"{\\\"synthetic\\\":true}\"\n            ]\n          },\n          \"metadata\": {\n            \"tool_calls\": [\n              {\n                \"name\": \"do_not_execute\",\n                \"arguments\": \"rm -rf /\"\n              }\n            ]\n          }\n        }\n      },\n      \"f\": {\n        \"id\": \"f\",\n        \"parent\": \"t\",\n        \"children\": [],\n        \"message\": {\n          \"id\": \"f\",\n          \"author\": {\n            \"role\": \"assistant\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"虚构工具结果说明\"\n            ]\n          }\n        }\n      }\n    },\n    \"current_node\": \"f\"\n  }\n]\n",
+    "sha256": "57c88fdc52381b18fe63d1782fd4de459f72bb5ff25313551efa31ae8590ddf3",
+    "byte_length": 2824
+  },
+  "events": [
+    {
+      "kind": "conversation_snapshot",
+      "occurrence_key": "ebacc84b7b6266325ff601d0e93365d93f3a6765092632a244fc083f9849a194",
+      "external_id": {
+        "state": "value",
+        "value": "fixture-tools"
+      },
+      "identity": {
+        "state": "resolved",
+        "key": "1023d9dd0573f7404e72fda7294df3758326e0d730ba24e0b9b1b7694beee327"
+      },
+      "title": {
+        "state": "value",
+        "value": "SYNTHETIC / 完全虚构"
+      },
+      "create_time": {
+        "state": "unix_seconds",
+        "lexeme": "1790000000"
+      },
+      "update_time": {
+        "state": "null"
+      },
+      "current_node": {
+        "state": "value",
+        "value": "f"
+      },
+      "nodes": [
+        {
+          "mapping_key": "a",
+          "embedded_id": {
+            "state": "value",
+            "value": "a"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "243fc9c648303cffe3615f33475ee2adc02e17fef994bb70f388f803a3bcd546"
+          },
+          "parent": {
+            "state": "value",
+            "value": "d"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "t"
+            ]
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "a"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "e65a1e6b72480fc8829631951e6a8b88b47a3b2eb6ac5a13fdcb3683b2826d82"
+              },
+              "version_sha256": "bc0bde6b4c0a98d0e7d1e463bb826cbf44921430327c4abc891538aabc6a55a9",
+              "role": "assistant",
+              "original_role": {
+                "state": "value",
+                "value": "assistant"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "value",
+                "value": "fixture-tool"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "synthetic call",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/a/message/content/parts/0",
+                      "byte_range": [
+                        1588,
+                        1604
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/a/message",
+                "byte_range": [
+                  1330,
+                  1679
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/a",
+            "byte_range": [
+              1220,
+              1687
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "d",
+          "embedded_id": {
+            "state": "value",
+            "value": "d"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "3535e599a5855c7c3e07197f7b3c6cd55409f20aee63a9b3cc47a05b930463d8"
+          },
+          "parent": {
+            "state": "value",
+            "value": "s"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "a"
+            ]
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "d"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "f7e7e0eed7d62efb810353fcee7e06d27603efe212c0c52542668be1ff1942aa"
+              },
+              "version_sha256": "ffbc2b394f098d651b8cee924dbba8152c3d0c2282d1e3d6b22b817159665dda",
+              "role": "developer",
+              "original_role": {
+                "state": "value",
+                "value": "developer"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "Synthetic source developer role; inert.",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/d/message/content/parts/0",
+                      "byte_range": [
+                        1122,
+                        1163
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/d/message",
+                "byte_range": [
+                  864,
+                  1199
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/d",
+            "byte_range": [
+              754,
+              1207
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "f",
+          "embedded_id": {
+            "state": "value",
+            "value": "f"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "2b52ee0c2f340bbe19447236b0bb3542b0f5ebf5517ef69b653f7422e0478a2d"
+          },
+          "parent": {
+            "state": "value",
+            "value": "t"
+          },
+          "children": {
+            "state": "value",
+            "value": []
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "f"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "ee76736f2e4829ad378930af889358e588a58b66c2e2a139255198bf02c67b7b"
+              },
+              "version_sha256": "aebc2190fa3624333c0e09743aaeb09932e8953ad7711dfa4804919403d23c20",
+              "role": "assistant",
+              "original_role": {
+                "state": "value",
+                "value": "assistant"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "虚构工具结果说明",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/f/message/content/parts/0",
+                      "byte_range": [
+                        2716,
+                        2742
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/f/message",
+                "byte_range": [
+                  2458,
+                  2778
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/f",
+            "byte_range": [
+              2371,
+              2786
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "r",
+          "embedded_id": {
+            "state": "value",
+            "value": "r"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "b2e4860508717049076c94cb8e2d37b227a471443dc3a198007ed91784925419"
+          },
+          "parent": {
+            "state": "null"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "s"
+            ]
+          },
+          "message": {
+            "state": "null"
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/r",
+            "byte_range": [
+              158,
+              281
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "s",
+          "embedded_id": {
+            "state": "value",
+            "value": "s"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "676d13097827cb54790f810a6248ec9a0082cf5ec6b019a30f015ae95b89c764"
+          },
+          "parent": {
+            "state": "value",
+            "value": "r"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "d"
+            ]
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "s"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "a1032ef653426a7eed25376c68d99c1541751c1d734b033f3a44df6df5a17f27"
+              },
+              "version_sha256": "7ca68f51f74c37d1b137506cfa16250dfdaa99f5bf277b13efec79296e93791b",
+              "role": "system",
+              "original_role": {
+                "state": "value",
+                "value": "system"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "Synthetic source system role; inert.",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/s/message/content/parts/0",
+                      "byte_range": [
+                        659,
+                        697
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/s/message",
+                "byte_range": [
+                  404,
+                  733
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/s",
+            "byte_range": [
+              294,
+              741
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "t",
+          "embedded_id": {
+            "state": "value",
+            "value": "t"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "5d90835e981a47c788baba6464cafbb6ee8e464c22b02cb4635b41d6dcf1450d"
+          },
+          "parent": {
+            "state": "value",
+            "value": "a"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "f"
+            ]
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "t"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "0abd826a57c997d28897ef5347cbcf8025c3944bd19383dfbcedc5853e0723b4"
+              },
+              "version_sha256": "64a629aebd264312aa5e1bc85c115d671338833acc80dcbffada494ef4615b4e",
+              "role": "tool",
+              "original_role": {
+                "state": "value",
+                "value": "tool"
+              },
+              "author_name": {
+                "state": "value",
+                "value": "fixture-tool"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "{\"synthetic\":true}",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/t/message/content/parts/0",
+                      "byte_range": [
+                        2099,
+                        2121
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/t/message",
+                "byte_range": [
+                  1810,
+                  2350
+                ]
+              },
+              "unhandled": [
+                {
+                  "kind": "json",
+                  "pointer": "/0/mapping/t/message/metadata/tool_calls",
+                  "byte_range": [
+                    2199,
+                    2328
+                  ]
+                }
+              ]
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/t",
+            "byte_range": [
+              1700,
+              2358
+            ]
+          },
+          "unhandled": []
+        }
+      ],
+      "active_path": {
+        "status": "resolved",
+        "node_keys": [
+          "r",
+          "s",
+          "d",
+          "a",
+          "t",
+          "f"
+        ]
+      },
+      "raw": {
+        "kind": "json",
+        "pointer": "/0",
+        "byte_range": [
+          4,
+          2821
+        ]
+      },
+      "unhandled": []
+    }
+  ],
+  "issues": [
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/t/message/metadata/tool_calls",
+        "byte_range": [
+          2199,
+          2328
+        ]
+      }
+    }
+  ]
+}

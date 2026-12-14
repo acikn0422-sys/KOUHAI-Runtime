@@ -1,0 +1,921 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KOUHAI MC-001 / MC-002 / MC-003 protocol v1",
+  "$comment": "Additive v1 world methods; see docs/protocol-v1.md. Per-call limits cannot exceed trusted startup configuration. Runtime validation is authoritative.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/response"
+    },
+    {
+      "$ref": "#/$defs/event"
+    }
+  ],
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "request"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "method": {
+          "enum": [
+            "get_status",
+            "get_snapshot",
+            "get_players",
+            "send_chat",
+            "connect",
+            "disconnect",
+            "shutdown",
+            "move_to",
+            "look_at",
+            "follow_player",
+            "stop_movement",
+            "get_navigation_status",
+            "get_block",
+            "find_blocks",
+            "get_look_target",
+            "get_entities",
+            "resolve_object",
+            "get_inventory",
+            "inspect_container",
+            "interact_block",
+            "get_interaction_status",
+            "stop_interaction"
+          ]
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "request_id",
+        "method"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "connect"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "port": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 65535
+                  },
+                  "test_world": {
+                    "const": true
+                  },
+                  "permission": {
+                    "enum": [
+                      "Observer",
+                      "Companion"
+                    ],
+                    "default": "Observer"
+                  },
+                  "capabilities": {
+                    "type": "array",
+                    "maxItems": 2,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "container.inspect",
+                        "world.interact"
+                      ]
+                    },
+                    "default": []
+                  }
+                },
+                "required": [
+                  "port",
+                  "test_world"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "params"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "send_chat"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "session_id": {
+                    "type": "string",
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "message",
+                  "session_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "params"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "get_status",
+                  "get_snapshot",
+                  "get_players",
+                  "disconnect",
+                  "shutdown",
+                  "get_navigation_status"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "move_to"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "params"
+            ],
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "max_distance": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 64,
+                    "default": 64
+                  },
+                  "timeout_ms": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 120000,
+                    "default": 30000
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": -29999984,
+                    "maximum": 29999984
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": -2048,
+                    "maximum": 2048
+                  },
+                  "z": {
+                    "type": "number",
+                    "minimum": -29999984,
+                    "maximum": 29999984
+                  },
+                  "radius": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 4,
+                    "default": 1
+                  }
+                },
+                "required": [
+                  "session_id",
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "look_at"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "params"
+            ],
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "max_distance": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 64,
+                    "default": 64
+                  },
+                  "timeout_ms": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 120000,
+                    "default": 5000
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": -29999984,
+                    "maximum": 29999984
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": -2048,
+                    "maximum": 2048
+                  },
+                  "z": {
+                    "type": "number",
+                    "minimum": -29999984,
+                    "maximum": 29999984
+                  }
+                },
+                "required": [
+                  "session_id",
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "follow_player"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "params"
+            ],
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "max_distance": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 64,
+                    "default": 64
+                  },
+                  "timeout_ms": {
+                    "anyOf": [
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 3600000
+                      }
+                    ],
+                    "default": 0
+                  },
+                  "player": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_]{1,16}$"
+                  },
+                  "radius": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 4,
+                    "default": 2
+                  }
+                },
+                "required": [
+                  "session_id",
+                  "player"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "stop_movement"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "task_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "emergency": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "dependentRequired": {
+                  "task_id": [
+                    "session_id"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "get_block"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": -29999984,
+                    "maximum": 29999984
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": -2048,
+                    "maximum": 2048
+                  },
+                  "z": {
+                    "type": "integer",
+                    "minimum": -29999984,
+                    "maximum": 29999984
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            },
+            "required": [
+              "params"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "find_blocks"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{1,64}$"
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "params"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "get_look_target"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "max_distance": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "get_entities"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "resolve_object"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "object_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "object_id"
+                ]
+              }
+            },
+            "required": [
+              "params"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "get_inventory"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "inspect_container"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "timeout_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "session_id",
+                  "object_id"
+                ]
+              }
+            },
+            "required": [
+              "params"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "interact_block"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "timeout_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "session_id",
+                  "object_id"
+                ]
+              }
+            },
+            "required": [
+              "params"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "get_interaction_status"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "stop_interaction"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "task_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "emergency": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "dependentRequired": {
+                  "task_id": [
+                    "session_id"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "response"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "session_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "result": {},
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_JSON",
+                "INVALID_REQUEST",
+                "UNSUPPORTED_SCHEMA",
+                "INPUT_TOO_LONG",
+                "UNKNOWN_METHOD",
+                "INVALID_PARAMS",
+                "PERMISSION_DENIED",
+                "NOT_READY",
+                "CONNECT_FAILED",
+                "CONNECT_TIMEOUT",
+                "CONNECTION_LOST",
+                "KICKED",
+                "CANCELLED",
+                "BUSY",
+                "CONFLICT",
+                "DISCONNECT_TIMEOUT",
+                "CHAT_FAILED",
+                "RATE_LIMITED",
+                "DUPLICATE_REQUEST_ID",
+                "REQUEST_LIMIT",
+                "SHUTTING_DOWN",
+                "INTERNAL_ERROR",
+                "NAVIGATION_BUSY",
+                "NAVIGATION_UNAVAILABLE",
+                "NAVIGATION_FAILED",
+                "DISTANCE_LIMIT",
+                "TARGET_LOST",
+                "WORLD_CHANGED",
+                "NO_PATH",
+                "PATH_TIMEOUT",
+                "NAVIGATION_TIMEOUT",
+                "STUCK",
+                "REPLAN_LIMIT",
+                "SAFETY_VIOLATION",
+                "GOAL_NOT_REACHED",
+                "CHUNK_NOT_LOADED",
+                "OBJECT_NOT_FOUND",
+                "OBJECT_STALE",
+                "OUT_OF_RANGE",
+                "INTERACTION_TIMEOUT",
+                "UNSUPPORTED_BLOCK",
+                "STATE_UNVERIFIED"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "request_id",
+        "session_id",
+        "timestamp",
+        "ok"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "not": {
+            "required": [
+              "error"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "ok": {
+              "const": false
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "not": {
+            "required": [
+              "result"
+            ]
+          }
+        }
+      ]
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "event"
+        },
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "session_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "event": {
+          "enum": [
+            "connection_state",
+            "position_changed",
+            "health_changed",
+            "player_joined",
+            "player_left",
+            "chat_received",
+            "world_changed",
+            "death",
+            "events_dropped",
+            "navigation_started",
+            "navigation_finished",
+            "interaction_started",
+            "interaction_progress",
+            "interaction_finished"
+          ]
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "event_id",
+        "session_id",
+        "timestamp",
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

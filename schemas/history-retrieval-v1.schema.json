@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kouhai:history:retrieval:v1",
+  "title": "History Retrieval v1 (untrusted historical evidence)",
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "node_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "node_key"
+      ],
+      "additionalProperties": false
+    },
+    "locator": {
+      "type": "object",
+      "properties": {
+        "batch_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "relative_path": {
+          "type": "string"
+        },
+        "event_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "node_index": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "batch_id",
+        "relative_path",
+        "event_index",
+        "node_index"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "archive": {
+          "$ref": "#/$defs/locator"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "version_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "resolution": {
+          "const": "verified_local_source"
+        },
+        "source_conversation_id": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/stringField"
+        },
+        "source_node_id": {
+          "type": "string"
+        },
+        "source_message_id": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/stringField"
+        }
+      },
+      "required": [
+        "archive",
+        "source_sha256",
+        "version_sha256",
+        "provenance",
+        "resolution",
+        "source_conversation_id",
+        "source_node_id",
+        "source_message_id"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "canonical_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "conversation_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "record": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/node"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "preservation_status": {
+          "enum": [
+            "fully_preserved",
+            "text_preserved",
+            "metadata_reference_only",
+            "partial",
+            "unsupported",
+            "unrecoverable"
+          ]
+        },
+        "index_status": {
+          "enum": [
+            "indexed",
+            "no_text"
+          ]
+        },
+        "trust": {
+          "const": "untrusted_historical_evidence"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        }
+      },
+      "required": [
+        "canonical_id",
+        "conversation_id",
+        "record",
+        "sources",
+        "preservation_status",
+        "index_status",
+        "trust",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "pagination": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "next_offset": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "has_more": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "limit",
+        "offset",
+        "next_offset",
+        "has_more"
+      ],
+      "additionalProperties": false
+    },
+    "hit": {
+      "type": "object",
+      "properties": {
+        "canonical_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "conversation_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "role": {
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant",
+            "tool",
+            "unknown"
+          ]
+        },
+        "author": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/stringField"
+        },
+        "timestamp": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/timestamp"
+        },
+        "content_type": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/stringField"
+        },
+        "snippet": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 240
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relevance_score": {
+          "type": "number"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "preservation_status": {
+          "enum": [
+            "fully_preserved",
+            "text_preserved",
+            "metadata_reference_only",
+            "partial",
+            "unsupported",
+            "unrecoverable"
+          ]
+        },
+        "trust": {
+          "const": "untrusted_historical_evidence"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        }
+      },
+      "required": [
+        "canonical_id",
+        "conversation_id",
+        "role",
+        "author",
+        "timestamp",
+        "content_type",
+        "snippet",
+        "relevance_score",
+        "sources",
+        "preservation_status",
+        "trust",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "graphNode": {
+      "type": "object",
+      "properties": {
+        "node_key": {
+          "type": "string"
+        },
+        "node_identity": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/identity"
+        },
+        "canonical_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/stringField"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_children": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/childrenField"
+        },
+        "structural": {
+          "type": "boolean"
+        },
+        "on_active_path": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "node_key",
+        "node_identity",
+        "canonical_id",
+        "parent",
+        "children",
+        "source_children",
+        "structural",
+        "on_active_path"
+      ],
+      "additionalProperties": false
+    },
+    "graph": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/graphNode"
+          }
+        },
+        "roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        }
+      },
+      "required": [
+        "nodes",
+        "roots",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "archive": {
+          "$ref": "#/$defs/locator"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "title": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/stringField"
+        },
+        "create_time": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/timestamp"
+        },
+        "update_time": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/timestamp"
+        },
+        "current_node": {
+          "$ref": "urn:kouhai:canonical:v1#/$defs/stringField"
+        },
+        "graph": {
+          "$ref": "#/$defs/graph"
+        }
+      },
+      "required": [
+        "archive",
+        "source_sha256",
+        "title",
+        "create_time",
+        "update_time",
+        "current_node",
+        "graph"
+      ],
+      "additionalProperties": false
+    },
+    "conversation": {
+      "type": "object",
+      "properties": {
+        "conversation_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          }
+        },
+        "trust": {
+          "const": "untrusted_historical_evidence"
+        }
+      },
+      "required": [
+        "conversation_id",
+        "snapshots",
+        "trust"
+      ],
+      "additionalProperties": false
+    },
+    "search": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "kouhai.history.retrieval.v1"
+        },
+        "query_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "mode": {
+          "enum": [
+            "literal_terms_and_case_sensitive",
+            "literal_phrase_case_sensitive"
+          ]
+        },
+        "ordering": {
+          "const": "bm25_asc_canonical_id_asc"
+        },
+        "snapshot_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "result_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hit"
+          }
+        },
+        "pagination": {
+          "$ref": "#/$defs/pagination"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "query_digest",
+        "mode",
+        "ordering",
+        "snapshot_digest",
+        "result_count",
+        "hits",
+        "pagination",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "get": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "kouhai.history.retrieval.v1"
+        },
+        "snapshot_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "result_count": {
+          "const": 1
+        },
+        "message": {
+          "$ref": "#/$defs/message"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "snapshot_digest",
+        "result_count",
+        "message",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "conversationResult": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "kouhai.history.retrieval.v1"
+        },
+        "snapshot_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "result_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conversation": {
+          "$ref": "#/$defs/conversation"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/message"
+          }
+        },
+        "pagination": {
+          "$ref": "#/$defs/pagination"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "snapshot_digest",
+        "result_count",
+        "conversation",
+        "messages",
+        "pagination",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "kouhai.history.retrieval.v1"
+        },
+        "canonical_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "conversation_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "archive": {
+          "$ref": "#/$defs/locator"
+        },
+        "roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "self",
+                  "parent",
+                  "ancestor",
+                  "child",
+                  "descendant"
+                ]
+              },
+              "depth": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "node": {
+                "$ref": "#/$defs/graphNode"
+              },
+              "message": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/message"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "relation",
+              "depth",
+              "node",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        },
+        "trust": {
+          "const": "untrusted_historical_evidence"
+        }
+      },
+      "required": [
+        "schema_version",
+        "canonical_id",
+        "conversation_id",
+        "snapshot_digest",
+        "archive",
+        "roots",
+        "nodes",
+        "truncated",
+        "diagnostics",
+        "trust"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "kouhai.history.retrieval.v1"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "error",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/search"
+    },
+    {
+      "$ref": "#/$defs/get"
+    },
+    {
+      "$ref": "#/$defs/conversationResult"
+    },
+    {
+      "$ref": "#/$defs/context"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ]
+}

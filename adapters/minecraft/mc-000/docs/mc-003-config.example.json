@@ -1,0 +1,13 @@
+{
+  "capabilities": ["container.inspect", "world.interact"],
+  "regions": [{"dimension":"overworld", "min":{"x":-8,"y":60,"z":-8}, "max":{"x":12,"y":70,"z":12}}],
+  "maxRadius": 16,
+  "maxResults": 32,
+  "maxCells": 40000,
+  "batchCells": 256,
+  "scanIntervalMs": 250,
+  "reach": 4,
+  "objectTtlMs": 30000,
+  "timeoutMs": 3000,
+  "actionIntervalMs": 500
+}

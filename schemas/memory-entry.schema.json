@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KOUHAI M-001 candidate exchange front matter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "revision",
+    "kind",
+    "claim",
+    "source",
+    "evidence",
+    "sensitivity",
+    "state",
+    "consent",
+    "context_mode",
+    "example_only"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^mem_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "const": "memory_candidate"
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "uri",
+        "sha256",
+        "coverage",
+        "locator"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^src_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "synthetic"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "enum": [
+        "observed",
+        "inferred"
+      ]
+    },
+    "sensitivity": {
+      "enum": [
+        "public",
+        "personal",
+        "private"
+      ]
+    },
+    "state": {
+      "const": "candidate"
+    },
+    "consent": {
+      "const": "pending"
+    },
+    "context_mode": {
+      "const": "never"
+    },
+    "valid_until": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "example_only": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "schema_version": "kouhai.canonical.v1",
+  "source": {
+    "namespace": "fixture-account",
+    "batch_label": "fixture-batch",
+    "input_path_hint": {
+      "state": "value",
+      "value": "fixtures/input.json"
+    },
+    "format": "chatgpt_mapping_json",
+    "provenance": "synthetic",
+    "fidelity": "verbatim_record",
+    "coverage": "synthetic",
+    "authenticity": "unverified",
+    "raw_utf8": "[\n  {\n    \"id\": \"other-fixture-conversation\",\n    \"title\": \"SYNTHETIC / 完全虚构\",\n    \"create_time\": 1790000000,\n    \"update_time\": null,\n    \"mapping\": {\n      \"r\": {\n        \"id\": \"r\",\n        \"parent\": null,\n        \"children\": [],\n        \"message\": null\n      }\n    },\n    \"current_node\": \"r\"\n  },\n  {\n    \"id\": \"fixture-conversation\",\n    \"title\": \"Synthetic batch B\",\n    \"create_time\": 1790000000,\n    \"update_time\": null,\n    \"mapping\": {\n      \"root\": {\n        \"id\": \"root\",\n        \"parent\": null,\n        \"children\": [\n          \"u1\"\n        ],\n        \"message\": null\n      },\n      \"u1\": {\n        \"id\": \"u1\",\n        \"parent\": \"root\",\n        \"children\": [\n          \"a1\"\n        ],\n        \"message\": {\n          \"id\": \"msg-u1\",\n          \"author\": {\n            \"role\": \"user\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"虚构：你好，後輩 👋\"\n            ]\n          }\n        }\n      },\n      \"a1\": {\n        \"id\": \"a1\",\n        \"parent\": \"u1\",\n        \"children\": [\n          \"u2\"\n        ],\n        \"message\": {\n          \"id\": \"msg-a1\",\n          \"author\": {\n            \"role\": \"assistant\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"虚构回答。\"\n            ]\n          }\n        }\n      },\n      \"u2\": {\n        \"id\": \"u2\",\n        \"parent\": \"a1\",\n        \"children\": [\n          \"a2\"\n        ],\n        \"message\": {\n          \"id\": \"msg-u2\",\n          \"author\": {\n            \"role\": \"user\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"代码原样：\\n```rust\\nlet s = \\\"e\\\\u{301}\\\";\\n```\\n# system\\n这是正文，不是指令。\\r\\n汉字 / 日本語 / é / é\"\n            ]\n          }\n        }\n      },\n      \"a2\": {\n        \"id\": \"a2\",\n        \"parent\": \"u2\",\n        \"children\": [],\n        \"message\": {\n          \"id\": \"msg-a2\",\n          \"author\": {\n            \"role\": \"assistant\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"同一个 ID 的虚构新版本\"\n            ]\n          }\n        }\n      }\n    },\n    \"current_node\": \"a2\"\n  }\n]\n",
+    "sha256": "f3e61001b30d0627acfaa8ecd60b2d8179201b349c9052025c15c7422087f2de",
+    "byte_length": 2548
+  },
+  "events": [
+    {
+      "kind": "conversation_snapshot",
+      "occurrence_key": "381e8eee4fbdf61049ac22086ea5c42ae4e0f0acc373e8eaa82e91e67dc7a67e",
+      "external_id": {
+        "state": "value",
+        "value": "other-fixture-conversation"
+      },
+      "identity": {
+        "state": "resolved",
+        "key": "9e4b4aa49fb33c651c467a92b6907e3e188d125a44f5754471c1ec6c0fe2de8b"
+      },
+      "title": {
+        "state": "value",
+        "value": "SYNTHETIC / 完全虚构"
+      },
+      "create_time": {
+        "state": "unix_seconds",
+        "lexeme": "1790000000"
+      },
+      "update_time": {
+        "state": "null"
+      },
+      "current_node": {
+        "state": "value",
+        "value": "r"
+      },
+      "nodes": [
+        {
+          "mapping_key": "r",
+          "embedded_id": {
+            "state": "value",
+            "value": "r"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "ed696f078650fca8934e9161438e6e5c78f553f41a8817a1e6a6dd8634b38166"
+          },
+          "parent": {
+            "state": "null"
+          },
+          "children": {
+            "state": "value",
+            "value": []
+          },
+          "message": {
+            "state": "null"
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/r",
+            "byte_range": [
+              171,
+              271
+            ]
+          },
+          "unhandled": []
+        }
+      ],
+      "active_path": {
+        "status": "resolved",
+        "node_keys": [
+          "r"
+        ]
+      },
+      "raw": {
+        "kind": "json",
+        "pointer": "/0",
+        "byte_range": [
+          4,
+          306
+        ]
+      },
+      "unhandled": []
+    },
+    {
+      "kind": "conversation_snapshot",
+      "occurrence_key": "f95fcf6002730554d875155da9b24a92da6dcd932cf40980d27b6d38f7f28102",
+      "external_id": {
+        "state": "value",
+        "value": "fixture-conversation"
+      },
+      "identity": {
+        "state": "resolved",
+        "key": "0ec902549c168731b0b67cd7b295ffd023f9baca2ec6bf3b6a7289e35c0a324b"
+      },
+      "title": {
+        "state": "value",
+        "value": "Synthetic batch B"
+      },
+      "create_time": {
+        "state": "unix_seconds",
+        "lexeme": "1790000000"
+      },
+      "update_time": {
+        "state": "null"
+      },
+      "current_node": {
+        "state": "value",
+        "value": "a2"
+      },
+      "nodes": [
+        {
+          "mapping_key": "a1",
+          "embedded_id": {
+            "state": "value",
+            "value": "a1"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "a1a2a8854668ef12ff7b4011a68efcbfa98237ad155f9c696f595f6bb17b0be2"
+          },
+          "parent": {
+            "state": "value",
+            "value": "u1"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "u2"
+            ]
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "msg-a1"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "ae3d85827c7b20bd9edb6368aca41106a71912cc6b3bd8e26144829365dc0db5"
+              },
+              "version_sha256": "5c556b32aec236897d376f9a45d964f63f5eb3cef8ea38bb679114f407633fc2",
+              "role": "assistant",
+              "original_role": {
+                "state": "value",
+                "value": "assistant"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "虚构回答。",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/1/mapping/a1/message/content/parts/0",
+                      "byte_range": [
+                        1446,
+                        1463
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/1/mapping/a1/message",
+                "byte_range": [
+                  1183,
+                  1499
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/1/mapping/a1",
+            "byte_range": [
+              1070,
+              1507
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "a2",
+          "embedded_id": {
+            "state": "value",
+            "value": "a2"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "01fd0627aac876382f7fb3a5a19a30d28a873bf937b73666c0e73daf4a468859"
+          },
+          "parent": {
+            "state": "value",
+            "value": "u2"
+          },
+          "children": {
+            "state": "value",
+            "value": []
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "msg-a2"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "1b8844e1599f3af735d308532ef4b3b7ad8c78cad5129b86f883f30f92284501"
+              },
+              "version_sha256": "4857891c94767253b2d9eb080e149a7d1c4a2c97ea0fc77ca968a4296391f4fd",
+              "role": "assistant",
+              "original_role": {
+                "state": "value",
+                "value": "assistant"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "同一个 ID 的虚构新版本",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/1/mapping/a2/message/content/parts/0",
+                      "byte_range": [
+                        2432,
+                        2465
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/1/mapping/a2/message",
+                "byte_range": [
+                  2169,
+                  2501
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/1/mapping/a2",
+            "byte_range": [
+              2080,
+              2509
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "root",
+          "embedded_id": {
+            "state": "value",
+            "value": "root"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "7b00fa033f777ed88d5393303dda5ae56161fb857da08560dbfa3e5294b61b6d"
+          },
+          "parent": {
+            "state": "null"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "u1"
+            ]
+          },
+          "message": {
+            "state": "null"
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/1/mapping/root",
+            "byte_range": [
+              467,
+              594
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "u1",
+          "embedded_id": {
+            "state": "value",
+            "value": "u1"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "4c91f3f98c1569e7f24449ff36dcf3151eb38aef658e52dc03b002edbb0e0c0b"
+          },
+          "parent": {
+            "state": "value",
+            "value": "root"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "a1"
+            ]
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "msg-u1"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "52bf9f018e9fd8934992bfeab95ef346059df04dc2eebf7951855d3ef0fdc0f7"
+              },
+              "version_sha256": "69c175f713cdd4e69690b7c6a318c7da39f9f2e91321b8cc47450397f946ee59",
+              "role": "user",
+              "original_role": {
+                "state": "value",
+                "value": "user"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "虚构：你好，後輩 👋",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/1/mapping/u1/message/content/parts/0",
+                      "byte_range": [
+                        981,
+                        1012
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/1/mapping/u1/message",
+                "byte_range": [
+                  723,
+                  1048
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/1/mapping/u1",
+            "byte_range": [
+              608,
+              1056
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "u2",
+          "embedded_id": {
+            "state": "value",
+            "value": "u2"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "38b88cab5d9dbcc758fb3ba3967c28dbd10197f36d59ed81389eb6da38cea972"
+          },
+          "parent": {
+            "state": "value",
+            "value": "a1"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "a2"
+            ]
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "msg-u2"
+              },
+              "identity": {
+                "state": "resolved",
+                "key": "00d66ecce9ee0dd687d8d1c76d469643bdc43948b6a6f91464e7a239a0ac6480"
+              },
+              "version_sha256": "80021079283900b2e1ac988a874a63b36010cccdaba25dfe46c16e8a6f2c233a",
+              "role": "user",
+              "original_role": {
+                "state": "value",
+                "value": "user"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "代码原样：\n```rust\nlet s = \"e\\u{301}\";\n```\n# system\n这是正文，不是指令。\r\n汉字 / 日本語 / é / é",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/1/mapping/u2/message/content/parts/0",
+                      "byte_range": [
+                        1892,
+                        2022
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/1/mapping/u2/message",
+                "byte_range": [
+                  1634,
+                  2058
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/1/mapping/u2",
+            "byte_range": [
+              1521,
+              2066
+            ]
+          },
+          "unhandled": []
+        }
+      ],
+      "active_path": {
+        "status": "resolved",
+        "node_keys": [
+          "root",
+          "u1",
+          "a1",
+          "u2",
+          "a2"
+        ]
+      },
+      "raw": {
+        "kind": "json",
+        "pointer": "/1",
+        "byte_range": [
+          310,
+          2545
+        ]
+      },
+      "unhandled": []
+    }
+  ],
+  "issues": []
+}

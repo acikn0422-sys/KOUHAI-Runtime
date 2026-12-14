@@ -1,0 +1,34 @@
+{
+  "name": "kouhai-mc-000",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Loopback-only Minecraft 26.1 presence prototype",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node bot.cjs",
+    "start:ipc": "node ipc.cjs",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.cjs test/mc001/*.test.cjs test/mc002/*.test.cjs test/mc003/*.test.cjs",
+    "test:mc000": "node --test test/*.test.cjs",
+    "test:unit": "npm run build && node --test test/mc001/unit.test.cjs",
+    "test:integration": "npm run build && node --test test/mc001/integration.test.cjs",
+    "test:lan": "node tools/verify-lan.cjs",
+    "check": "node --check bot.cjs && node --check ipc.cjs && npm run typecheck",
+    "test:mc001": "npm run build && node --test test/mc001/*.test.cjs",
+    "test:mc002": "npm run build && node --test test/mc002/*.test.cjs",
+    "test:navigation": "npm run build && node --test test/mc002/unit.test.cjs test/mc002/compatibility.test.cjs",
+    "test:mc003": "npm run build && node --test test/mc003/*.test.cjs"
+  },
+  "dependencies": {
+    "mineflayer": "4.39.0",
+    "mineflayer-pathfinder": "2.4.5",
+    "vec3": "0.1.10"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "typescript": "5.9.3"
+  }
+}

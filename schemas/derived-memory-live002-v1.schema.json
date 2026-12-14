@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kouhai:derived-memory:v1",
+  "type": "object",
+  "required": [
+    "id",
+    "schema_version",
+    "content_version",
+    "content_hash",
+    "granularity",
+    "memory_type",
+    "content",
+    "language",
+    "entities",
+    "concepts",
+    "temporal",
+    "provenance",
+    "epistemic_status",
+    "evidence_class",
+    "derivation",
+    "links"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "schema_version": {
+      "const": "kouhai.derived-memory.v1"
+    },
+    "content_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "granularity": {
+      "enum": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ]
+    },
+    "memory_type": {
+      "enum": [
+        "fact",
+        "preference",
+        "episode",
+        "state",
+        "goal",
+        "plan",
+        "commitment",
+        "task",
+        "reminder",
+        "reflection",
+        "canon"
+      ]
+    },
+    "content": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "temporal": {
+      "type": "object",
+      "required": [
+        "occurred_at",
+        "observed_at",
+        "valid_from",
+        "valid_to",
+        "recorded_at",
+        "superseded_at",
+        "temporal_precision",
+        "timezone",
+        "version",
+        "supersedes",
+        "event_range"
+      ],
+      "properties": {
+        "occurred_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recorded_at": {
+          "type": "string"
+        },
+        "superseded_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "temporal_precision": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "supersedes": {
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "event_range": {
+          "type": [
+            "null",
+            "array"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "archive_snapshot_id",
+          "conversation_id",
+          "branch_id",
+          "message_id",
+          "source_path",
+          "source_range",
+          "source_sha256",
+          "message_sha256",
+          "text_range",
+          "quote_sha256"
+        ],
+        "properties": {
+          "archive_snapshot_id": {
+            "type": "string"
+          },
+          "conversation_id": {
+            "type": "string"
+          },
+          "branch_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "message_id": {
+            "type": "string"
+          },
+          "source_path": {
+            "type": "string"
+          },
+          "source_range": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "message_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "text_range": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "quote_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "epistemic_status": {
+      "enum": [
+        "source_stated",
+        "confirmed",
+        "inferred",
+        "ambiguous",
+        "unresolved",
+        "disputed",
+        "superseded"
+      ]
+    },
+    "evidence_class": {
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "derivation": {
+      "type": "object",
+      "required": [
+        "method",
+        "policy",
+        "inputs"
+      ]
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "target",
+          "direction",
+          "confirmation",
+          "sources",
+          "valid_from",
+          "valid_to"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "originated_from",
+              "continued_as",
+              "motivated_by",
+              "reflects",
+              "supported_by",
+              "confirmed_by",
+              "supersedes",
+              "contradicts",
+              "related_to"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "direction": {
+            "const": "out"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "valid_from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "valid_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

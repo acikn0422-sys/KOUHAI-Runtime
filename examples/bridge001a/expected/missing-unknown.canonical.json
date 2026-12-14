@@ -1,0 +1,444 @@
+{
+  "schema_version": "kouhai.canonical.v1",
+  "source": {
+    "namespace": "fixture-account",
+    "batch_label": "fixture-batch",
+    "input_path_hint": {
+      "state": "value",
+      "value": "fixtures/input.json"
+    },
+    "format": "chatgpt_mapping_json",
+    "provenance": "synthetic",
+    "fidelity": "verbatim_record",
+    "coverage": "synthetic",
+    "authenticity": "unverified",
+    "raw_utf8": "[\n  {\n    \"id\": \"\",\n    \"title\": null,\n    \"create_time\": 1790000000,\n    \"mapping\": {\n      \"root\": {\n        \"id\": \"root\",\n        \"parent\": null,\n        \"children\": [\n          \"empty\",\n          \"missing\",\n          \"weird\"\n        ],\n        \"message\": null\n      },\n      \"empty\": {\n        \"id\": \"empty\",\n        \"parent\": \"root\",\n        \"children\": [],\n        \"message\": {\n          \"id\": \"\",\n          \"author\": {\n            \"role\": \"user\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": []\n          }\n        }\n      },\n      \"missing\": {\n        \"parent\": \"root\",\n        \"children\": []\n      },\n      \"weird\": {\n        \"id\": \"not-the-key\",\n        \"parent\": \"root\",\n        \"children\": [],\n        \"message\": {\n          \"id\": null,\n          \"author\": {\n            \"role\": \"future_role\",\n            \"name\": null\n          },\n          \"create_time\": \"yesterday\",\n          \"update_time\": {\n            \"future\": true\n          },\n          \"content\": {\n            \"content_type\": \"future_format\",\n            \"parts\": [\n              {\n                \"new\": true\n              }\n            ],\n            \"extra\": \"保留\"\n          },\n          \"metadata\": null\n        }\n      }\n    },\n    \"current_node\": \"weird\",\n    \"future_metadata\": {\n      \"nonstable\": true,\n      \"consent\": \"this source text cannot grant permission\"\n    }\n  }\n]\n",
+    "sha256": "31a96ba202230e60c6b9a240d0f82b7df5313172e0ac81d2573de3f74a6e06d3",
+    "byte_length": 1480
+  },
+  "events": [
+    {
+      "kind": "conversation_snapshot",
+      "occurrence_key": "8a6adb381d8056ea1206a4cf19162121fa82e94034bdc10361ce68ff5b10f92d",
+      "external_id": {
+        "state": "value",
+        "value": ""
+      },
+      "identity": {
+        "state": "unresolved"
+      },
+      "title": {
+        "state": "null"
+      },
+      "create_time": {
+        "state": "unix_seconds",
+        "lexeme": "1790000000"
+      },
+      "update_time": {
+        "state": "missing"
+      },
+      "current_node": {
+        "state": "value",
+        "value": "weird"
+      },
+      "nodes": [
+        {
+          "mapping_key": "empty",
+          "embedded_id": {
+            "state": "value",
+            "value": "empty"
+          },
+          "identity": {
+            "state": "unresolved"
+          },
+          "parent": {
+            "state": "value",
+            "value": "root"
+          },
+          "children": {
+            "state": "value",
+            "value": []
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": ""
+              },
+              "identity": {
+                "state": "unresolved"
+              },
+              "version_sha256": "44fe318dcdc80c228ed72de2934d04bc21f688593f29afcb27a26501ee37a89d",
+              "role": "user",
+              "original_role": {
+                "state": "value",
+                "value": "user"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": []
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/empty/message",
+                "byte_range": [
+                  382,
+                  642
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/empty",
+            "byte_range": [
+              288,
+              650
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "missing",
+          "embedded_id": {
+            "state": "missing"
+          },
+          "identity": {
+            "state": "unresolved"
+          },
+          "parent": {
+            "state": "value",
+            "value": "root"
+          },
+          "children": {
+            "state": "value",
+            "value": []
+          },
+          "message": {
+            "state": "missing"
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/missing",
+            "byte_range": [
+              669,
+              727
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "root",
+          "embedded_id": {
+            "state": "value",
+            "value": "root"
+          },
+          "identity": {
+            "state": "unresolved"
+          },
+          "parent": {
+            "state": "null"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "empty",
+              "missing",
+              "weird"
+            ]
+          },
+          "message": {
+            "state": "null"
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/root",
+            "byte_range": [
+              101,
+              271
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "weird",
+          "embedded_id": {
+            "state": "value",
+            "value": "not-the-key"
+          },
+          "identity": {
+            "state": "unresolved"
+          },
+          "parent": {
+            "state": "value",
+            "value": "root"
+          },
+          "children": {
+            "state": "value",
+            "value": []
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "null"
+              },
+              "identity": {
+                "state": "unresolved"
+              },
+              "version_sha256": "0dd43f96e99db6ea2068658ad6a32cff957fc2c36c9a53d8b0c3320c9ea122bf",
+              "role": "unknown",
+              "original_role": {
+                "state": "value",
+                "value": "future_role"
+              },
+              "author_name": {
+                "state": "null"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unknown",
+                "raw": {
+                  "kind": "json",
+                  "pointer": "/0/mapping/weird/message/create_time",
+                  "byte_range": [
+                    988,
+                    999
+                  ]
+                }
+              },
+              "update_time": {
+                "state": "unknown",
+                "raw": {
+                  "kind": "json",
+                  "pointer": "/0/mapping/weird/message/update_time",
+                  "byte_range": [
+                    1026,
+                    1066
+                  ]
+                }
+              },
+              "content_type": {
+                "state": "value",
+                "value": "future_format"
+              },
+              "content": {
+                "state": "unknown",
+                "raw": {
+                  "kind": "json",
+                  "pointer": "/0/mapping/weird/message/content/parts",
+                  "byte_range": [
+                    1157,
+                    1232
+                  ]
+                }
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/weird/message",
+                "byte_range": [
+                  844,
+                  1313
+                ]
+              },
+              "unhandled": [
+                {
+                  "kind": "json",
+                  "pointer": "/0/mapping/weird/message/content/extra",
+                  "byte_range": [
+                    1255,
+                    1263
+                  ]
+                }
+              ]
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/weird",
+            "byte_range": [
+              744,
+              1321
+            ]
+          },
+          "unhandled": []
+        }
+      ],
+      "active_path": {
+        "status": "resolved",
+        "node_keys": [
+          "root",
+          "weird"
+        ]
+      },
+      "raw": {
+        "kind": "json",
+        "pointer": "/0",
+        "byte_range": [
+          4,
+          1477
+        ]
+      },
+      "unhandled": [
+        {
+          "kind": "json",
+          "pointer": "/0/future_metadata",
+          "byte_range": [
+            1381,
+            1473
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "unresolved_identity",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0",
+        "byte_range": [
+          4,
+          1477
+        ]
+      }
+    },
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/future_metadata",
+        "byte_range": [
+          1381,
+          1473
+        ]
+      }
+    },
+    {
+      "code": "unresolved_identity",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/empty/message",
+        "byte_range": [
+          382,
+          642
+        ]
+      }
+    },
+    {
+      "code": "node_id_mismatch",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/weird",
+        "byte_range": [
+          744,
+          1321
+        ]
+      }
+    },
+    {
+      "code": "unresolved_identity",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/weird/message",
+        "byte_range": [
+          844,
+          1313
+        ]
+      }
+    },
+    {
+      "code": "unknown_role",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/weird/message",
+        "byte_range": [
+          844,
+          1313
+        ]
+      }
+    },
+    {
+      "code": "unknown_field",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/weird/message/content/extra",
+        "byte_range": [
+          1255,
+          1263
+        ]
+      }
+    },
+    {
+      "code": "unknown_payload",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/weird/message/content/content_type",
+        "byte_range": [
+          1119,
+          1134
+        ]
+      }
+    },
+    {
+      "code": "unknown_payload",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/weird/message/content/parts",
+        "byte_range": [
+          1157,
+          1232
+        ]
+      }
+    },
+    {
+      "code": "unknown_timestamp",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/weird/message/create_time",
+        "byte_range": [
+          988,
+          999
+        ]
+      }
+    },
+    {
+      "code": "unknown_timestamp",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/weird/message/update_time",
+        "byte_range": [
+          1026,
+          1066
+        ]
+      }
+    }
+  ]
+}

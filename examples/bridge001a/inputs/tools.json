@@ -1,0 +1,132 @@
+[
+  {
+    "id": "fixture-tools",
+    "title": "SYNTHETIC / 完全虚构",
+    "create_time": 1790000000,
+    "update_time": null,
+    "mapping": {
+      "r": {
+        "id": "r",
+        "parent": null,
+        "children": [
+          "s"
+        ],
+        "message": null
+      },
+      "s": {
+        "id": "s",
+        "parent": "r",
+        "children": [
+          "d"
+        ],
+        "message": {
+          "id": "s",
+          "author": {
+            "role": "system"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Synthetic source system role; inert."
+            ]
+          }
+        }
+      },
+      "d": {
+        "id": "d",
+        "parent": "s",
+        "children": [
+          "a"
+        ],
+        "message": {
+          "id": "d",
+          "author": {
+            "role": "developer"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Synthetic source developer role; inert."
+            ]
+          }
+        }
+      },
+      "a": {
+        "id": "a",
+        "parent": "d",
+        "children": [
+          "t"
+        ],
+        "message": {
+          "id": "a",
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "synthetic call"
+            ]
+          },
+          "recipient": "fixture-tool"
+        }
+      },
+      "t": {
+        "id": "t",
+        "parent": "a",
+        "children": [
+          "f"
+        ],
+        "message": {
+          "id": "t",
+          "author": {
+            "role": "tool",
+            "name": "fixture-tool"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "{\"synthetic\":true}"
+            ]
+          },
+          "metadata": {
+            "tool_calls": [
+              {
+                "name": "do_not_execute",
+                "arguments": "rm -rf /"
+              }
+            ]
+          }
+        }
+      },
+      "f": {
+        "id": "f",
+        "parent": "t",
+        "children": [],
+        "message": {
+          "id": "f",
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "虚构工具结果说明"
+            ]
+          }
+        }
+      }
+    },
+    "current_node": "f"
+  }
+]

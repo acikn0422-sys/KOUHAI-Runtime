@@ -1,0 +1,79 @@
+{
+  "schema": "kouhai.synthetic-fixtures.v1",
+  "synthetic_only": true,
+  "provenance": "Hand-authored for BRIDGE-001-A; no real export or private conversation is used. Shapes are test hypotheses, not official export guarantees.",
+  "inputs": [
+    {
+      "file": "batch-b.json",
+      "sha256": "f3e61001b30d0627acfaa8ecd60b2d8179201b349c9052025c15c7422087f2de",
+      "expected": "batch-b.canonical.json",
+      "error": null
+    },
+    {
+      "file": "branches.json",
+      "sha256": "38b57ea606d9f61ac89b68f5d67817822cc0c682dc6893c49d3f5b4f14fe455e",
+      "expected": "branches.canonical.json",
+      "error": null
+    },
+    {
+      "file": "broken-graph.json",
+      "sha256": "1475d40e2f60052f2a14b4d2b324aca582c626af54c1d9e4c0a13e8cc8a8da52",
+      "expected": "broken-graph.canonical.json",
+      "error": null
+    },
+    {
+      "file": "duplicate-key.json",
+      "sha256": "911b17d6edcdb996c583d43fcb4af50c576ac0b9f07ee1a0cbdabb31c8fe06a4",
+      "expected": null,
+      "error": "duplicate_json_key"
+    },
+    {
+      "file": "invalid-utf8.bin",
+      "sha256": "5817321cf069002a61d985785b5498d98cdbae6a2c60e3ff44216c75b5096cc8",
+      "expected": null,
+      "error": "invalid_utf8"
+    },
+    {
+      "file": "malformed.json",
+      "sha256": "d9e0fd15b855eecd48b242f03f03f69f5559106a6ea6ed900bb25131653ac7fd",
+      "expected": null,
+      "error": "invalid_json_or_limit"
+    },
+    {
+      "file": "missing-unknown.json",
+      "sha256": "31a96ba202230e60c6b9a240d0f82b7df5313172e0ac81d2573de3f74a6e06d3",
+      "expected": "missing-unknown.canonical.json",
+      "error": null
+    },
+    {
+      "file": "multimodal.json",
+      "sha256": "f06fd4c170a0fc23978e60e798a370194e6cfb3d6be97ef4aaa19f19ee7b29b2",
+      "expected": "multimodal.canonical.json",
+      "error": null
+    },
+    {
+      "file": "ordinary.json",
+      "sha256": "85628fbd8dfcbaa17c4b013a6a9ba5f616c1976ad277f28f9390bedd332dafb1",
+      "expected": "ordinary.canonical.json",
+      "error": null
+    },
+    {
+      "file": "summary.md",
+      "sha256": "0e2211ad2571db3e19a3db32df8cfdd45752ffeb2e2ed8049b1ab2d9d73ed979",
+      "expected": "summary.canonical.json",
+      "error": null
+    },
+    {
+      "file": "tools.json",
+      "sha256": "57c88fdc52381b18fe63d1782fd4de459f72bb5ff25313551efa31ae8590ddf3",
+      "expected": "tools.canonical.json",
+      "error": null
+    },
+    {
+      "file": "unsupported.json",
+      "sha256": "c2769aa8d0bfc9947528baf65f5d3c435535603d1650646377e193626f3000f2",
+      "expected": "unsupported.canonical.json",
+      "error": null
+    }
+  ]
+}

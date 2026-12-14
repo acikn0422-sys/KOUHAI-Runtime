@@ -1,0 +1,82 @@
+[
+  {
+    "id": "synthetic-parent-only",
+    "title": "SYNTHETIC parent-only graph",
+    "current_node": "z-response",
+    "mapping": {
+      "z-root": {
+        "id": "z-root",
+        "parent": null,
+        "message": null
+      },
+      "u": {
+        "id": "u",
+        "parent": "z-root",
+        "message": {
+          "id": "msg-u",
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1790000000,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "SYNTHETIC parent-only u"
+            ]
+          }
+        }
+      },
+      "z-response": {
+        "id": "z-response",
+        "parent": "u",
+        "message": {
+          "id": "msg-z-response",
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1790000000,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "SYNTHETIC parent-only z-response"
+            ]
+          }
+        }
+      },
+      "a-response": {
+        "id": "a-response",
+        "parent": "u",
+        "message": {
+          "id": "msg-a-response",
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1790000000,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "SYNTHETIC parent-only a-response"
+            ]
+          }
+        }
+      },
+      "a-final": {
+        "id": "a-final",
+        "parent": "a-response",
+        "message": {
+          "id": "msg-a-final",
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1790000000,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "SYNTHETIC parent-only a-final"
+            ]
+          }
+        }
+      }
+    }
+  }
+]

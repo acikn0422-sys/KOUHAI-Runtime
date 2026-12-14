@@ -1,0 +1,404 @@
+{
+  "schema_version": "kouhai.canonical.v1",
+  "source": {
+    "namespace": "fixture-account",
+    "batch_label": "fixture-batch",
+    "input_path_hint": {
+      "state": "value",
+      "value": "fixtures/input.json"
+    },
+    "format": "chatgpt_mapping_json",
+    "provenance": "synthetic",
+    "fidelity": "verbatim_record",
+    "coverage": "synthetic",
+    "authenticity": "unverified",
+    "raw_utf8": "[\n  {\n    \"id\": \"fixture-broken-graph\",\n    \"title\": \"SYNTHETIC / 完全虚构\",\n    \"create_time\": 1790000000,\n    \"update_time\": null,\n    \"mapping\": {\n      \"root\": {\n        \"id\": \"root\",\n        \"parent\": null,\n        \"children\": [\n          \"lost\"\n        ],\n        \"message\": null\n      },\n      \"cycle-a\": {\n        \"id\": \"cycle-a\",\n        \"parent\": \"cycle-b\",\n        \"children\": [\n          \"cycle-b\"\n        ],\n        \"message\": {\n          \"id\": \"duplicate\",\n          \"author\": {\n            \"role\": \"user\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"甲\"\n            ]\n          }\n        }\n      },\n      \"cycle-b\": {\n        \"id\": \"cycle-b\",\n        \"parent\": \"cycle-a\",\n        \"children\": [\n          \"cycle-a\"\n        ],\n        \"message\": {\n          \"id\": \"duplicate\",\n          \"author\": {\n            \"role\": \"assistant\"\n          },\n          \"create_time\": 1790000000.125,\n          \"update_time\": null,\n          \"content\": {\n            \"content_type\": \"text\",\n            \"parts\": [\n              \"乙\"\n            ]\n          }\n        }\n      },\n      \"orphan\": {\n        \"id\": \"orphan\",\n        \"parent\": \"absent\",\n        \"children\": [],\n        \"message\": null\n      }\n    },\n    \"current_node\": \"nonexistent\"\n  }\n]\n",
+    "sha256": "1475d40e2f60052f2a14b4d2b324aca582c626af54c1d9e4c0a13e8cc8a8da52",
+    "byte_length": 1391
+  },
+  "events": [
+    {
+      "kind": "conversation_snapshot",
+      "occurrence_key": "794115cbd15d8133143c1017ce51c95cce391e1a1ac5114181e3434195d96e4b",
+      "external_id": {
+        "state": "value",
+        "value": "fixture-broken-graph"
+      },
+      "identity": {
+        "state": "resolved",
+        "key": "fea6c3f63c71014660a0b52103bdb67339c6b9e8780d23caba821ec66fee9aea"
+      },
+      "title": {
+        "state": "value",
+        "value": "SYNTHETIC / 完全虚构"
+      },
+      "create_time": {
+        "state": "unix_seconds",
+        "lexeme": "1790000000"
+      },
+      "update_time": {
+        "state": "null"
+      },
+      "current_node": {
+        "state": "value",
+        "value": "nonexistent"
+      },
+      "nodes": [
+        {
+          "mapping_key": "cycle-a",
+          "embedded_id": {
+            "state": "value",
+            "value": "cycle-a"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "37517ccb9768a9bf369617971db36fd8240cfa41808550acf31e1be2007342de"
+          },
+          "parent": {
+            "state": "value",
+            "value": "cycle-b"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "cycle-b"
+            ]
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "duplicate"
+              },
+              "identity": {
+                "state": "unresolved"
+              },
+              "version_sha256": "2b289697e2908f73ada1927c4f67518d4df36987a9118efe8fc9aa8deac9fba3",
+              "role": "user",
+              "original_role": {
+                "state": "value",
+                "value": "user"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "甲",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/cycle-a/message/content/parts/0",
+                      "byte_range": [
+                        705,
+                        710
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/cycle-a/message",
+                "byte_range": [
+                  444,
+                  746
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/cycle-a",
+            "byte_range": [
+              316,
+              754
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "cycle-b",
+          "embedded_id": {
+            "state": "value",
+            "value": "cycle-b"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "bfb707eadca3fe531491d9cbda67ba04c7529969f201e3f45226c1999d88cca0"
+          },
+          "parent": {
+            "state": "value",
+            "value": "cycle-a"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "cycle-a"
+            ]
+          },
+          "message": {
+            "state": "value",
+            "value": {
+              "external_id": {
+                "state": "value",
+                "value": "duplicate"
+              },
+              "identity": {
+                "state": "unresolved"
+              },
+              "version_sha256": "cabcd6363e09e276e539b71549043c60a5ce9bea59cbaf2449b55a8722a75807",
+              "role": "assistant",
+              "original_role": {
+                "state": "value",
+                "value": "assistant"
+              },
+              "author_name": {
+                "state": "missing"
+              },
+              "recipient": {
+                "state": "missing"
+              },
+              "create_time": {
+                "state": "unix_seconds",
+                "lexeme": "1790000000.125"
+              },
+              "update_time": {
+                "state": "null"
+              },
+              "content_type": {
+                "state": "value",
+                "value": "text"
+              },
+              "content": {
+                "state": "value",
+                "value": [
+                  {
+                    "kind": "text",
+                    "text": "乙",
+                    "raw": {
+                      "kind": "json",
+                      "pointer": "/0/mapping/cycle-b/message/content/parts/0",
+                      "byte_range": [
+                        1167,
+                        1172
+                      ]
+                    }
+                  }
+                ]
+              },
+              "attachments": {
+                "state": "missing"
+              },
+              "raw": {
+                "kind": "json",
+                "pointer": "/0/mapping/cycle-b/message",
+                "byte_range": [
+                  901,
+                  1208
+                ]
+              },
+              "unhandled": []
+            }
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/cycle-b",
+            "byte_range": [
+              773,
+              1216
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "orphan",
+          "embedded_id": {
+            "state": "value",
+            "value": "orphan"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "077a7f42f3a278849d15b31f80058ca0c26442dc46b52d0e5875ce1f8a641d6e"
+          },
+          "parent": {
+            "state": "value",
+            "value": "absent"
+          },
+          "children": {
+            "state": "value",
+            "value": []
+          },
+          "message": {
+            "state": "null"
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/orphan",
+            "byte_range": [
+              1234,
+              1343
+            ]
+          },
+          "unhandled": []
+        },
+        {
+          "mapping_key": "root",
+          "embedded_id": {
+            "state": "value",
+            "value": "root"
+          },
+          "identity": {
+            "state": "resolved",
+            "key": "55d3bc155ffbd517224d2e322c042ffe0d3d7f2da0c827b14fdfe67f7b9cc06d"
+          },
+          "parent": {
+            "state": "null"
+          },
+          "children": {
+            "state": "value",
+            "value": [
+              "lost"
+            ]
+          },
+          "message": {
+            "state": "null"
+          },
+          "raw": {
+            "kind": "json",
+            "pointer": "/0/mapping/root",
+            "byte_range": [
+              168,
+              297
+            ]
+          },
+          "unhandled": []
+        }
+      ],
+      "active_path": {
+        "status": "unresolved",
+        "node_keys": []
+      },
+      "raw": {
+        "kind": "json",
+        "pointer": "/0",
+        "byte_range": [
+          4,
+          1388
+        ]
+      },
+      "unhandled": []
+    }
+  ],
+  "issues": [
+    {
+      "code": "duplicate_identity",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/cycle-a/message",
+        "byte_range": [
+          444,
+          746
+        ]
+      }
+    },
+    {
+      "code": "duplicate_identity",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/cycle-b/message",
+        "byte_range": [
+          901,
+          1208
+        ]
+      }
+    },
+    {
+      "code": "cycle",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/cycle-a",
+        "byte_range": [
+          316,
+          754
+        ]
+      }
+    },
+    {
+      "code": "cycle",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/cycle-b",
+        "byte_range": [
+          773,
+          1216
+        ]
+      }
+    },
+    {
+      "code": "dangling_parent",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/orphan",
+        "byte_range": [
+          1234,
+          1343
+        ]
+      }
+    },
+    {
+      "code": "dangling_child",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0/mapping/root",
+        "byte_range": [
+          168,
+          297
+        ]
+      }
+    },
+    {
+      "code": "invalid_current_node",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0",
+        "byte_range": [
+          4,
+          1388
+        ]
+      }
+    },
+    {
+      "code": "path_unresolved",
+      "raw": {
+        "kind": "json",
+        "pointer": "/0",
+        "byte_range": [
+          4,
+          1388
+        ]
+      }
+    }
+  ]
+}

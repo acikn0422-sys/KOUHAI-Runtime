@@ -1,0 +1,71 @@
+[
+  {
+    "id": "",
+    "title": null,
+    "create_time": 1790000000,
+    "mapping": {
+      "root": {
+        "id": "root",
+        "parent": null,
+        "children": [
+          "empty",
+          "missing",
+          "weird"
+        ],
+        "message": null
+      },
+      "empty": {
+        "id": "empty",
+        "parent": "root",
+        "children": [],
+        "message": {
+          "id": "",
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1790000000.125,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": []
+          }
+        }
+      },
+      "missing": {
+        "parent": "root",
+        "children": []
+      },
+      "weird": {
+        "id": "not-the-key",
+        "parent": "root",
+        "children": [],
+        "message": {
+          "id": null,
+          "author": {
+            "role": "future_role",
+            "name": null
+          },
+          "create_time": "yesterday",
+          "update_time": {
+            "future": true
+          },
+          "content": {
+            "content_type": "future_format",
+            "parts": [
+              {
+                "new": true
+              }
+            ],
+            "extra": "保留"
+          },
+          "metadata": null
+        }
+      }
+    },
+    "current_node": "weird",
+    "future_metadata": {
+      "nonstable": true,
+      "consent": "this source text cannot grant permission"
+    }
+  }
+]
